@@ -99,6 +99,7 @@ p,li,figcaption{text-wrap:pretty}
 .topbar{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--ink)}
 .topbar-inner{display:flex; align-items:stretch; min-height:56px}
 .brand{font:700 16px/1 var(--cabin); letter-spacing:.02em; display:flex; align-items:center; padding:0 28px; white-space:nowrap}
+.quiz-jump{display:none}
 .tabs{display:flex; overflow-x:auto; scrollbar-width:none}
 .tabs button{display:flex; align-items:center; gap:10px; border:0; border-left:1px solid var(--ink); background:none; color:var(--ink);
   font:600 15px var(--cabin); padding:0 22px; min-height:56px; cursor:pointer; white-space:nowrap}
@@ -231,7 +232,11 @@ details.video[open] summary{margin-bottom:10px}
   .chapter{display:block; padding:0 18px}
   .ch-head{margin:0 -18px 24px}
   .topbar-inner{flex-wrap:wrap}
-  .brand{width:100%; padding:12px 18px 10px; border-bottom:1px solid var(--line)}
+  .brand{width:100%; justify-content:space-between; gap:12px; padding:6px 18px; min-height:52px; border-bottom:1px solid var(--line)}
+  .quiz-jump{display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid var(--ink); color:var(--ink); font:700 15px var(--cabin); text-decoration:none}
+  .quiz-jump[aria-current]{background:#4b4f58; border-color:#4b4f58; color:#fff}
+  .tabs #tab-quiz{display:none}
+  .tabs.more{mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
   .tabs button{min-height:48px; padding:0 16px; font-size:15px}
   .tabs button:first-child{border-left:0}
   .cover{min-height:0; flex-direction:column-reverse; align-items:stretch; gap:10px; padding:14px 18px 12px}
@@ -3114,11 +3119,22 @@ console.assert(Q.length === 39 && Q.every(q => q.o.length === 4 && L.includes(q.
     tabs.appendChild(b);
   });
 
+  // Phones: the tab row scrolls sideways, so the quiz also gets its own button in the title row,
+  // and the row's right edge fades while more tabs are hidden off-screen
+  const quizJump = document.createElement('a');
+  quizJump.href = '#quiz'; quizJump.className = 'quiz-jump'; quizJump.textContent = 'Practice quiz';
+  document.querySelector('.brand').appendChild(quizJump);
+  const edge = () => tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4);
+  tabs.addEventListener('scroll', edge, {passive: true});
+  window.addEventListener('resize', edge);
+
   // Inactive chapters stay findable with Ctrl+F; a match opens its chapter.
   function activate(ch){
     chapters.forEach(c => { if (c === ch) c.removeAttribute('hidden'); else c.setAttribute('hidden', 'until-found'); });
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.target === ch.id));
     tabs.querySelector('[aria-selected="true"]').scrollIntoView({block: 'nearest', inline: 'center'});
+    if (ch.id === 'quiz') quizJump.setAttribute('aria-current', 'page'); else quizJump.removeAttribute('aria-current');
+    edge();
   }
   function show(id){
     const el = id && document.getElementById(id);
