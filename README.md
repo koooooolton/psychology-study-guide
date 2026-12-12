@@ -1,4 +1,4 @@
-# PSYC 1000U Final Exam Study Guide
+# Psychology Final Exam Study Guide
 
 Unofficial study notes and a practice quiz for the psych final exam.
 
