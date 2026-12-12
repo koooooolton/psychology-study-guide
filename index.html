@@ -112,6 +112,8 @@ p,li,figcaption{text-wrap:pretty}
 
 /* Cover: colour band, then white title band closed by a thick ink rule */
 main{padding:0 0 120px}
+/* Safari has no hidden=until-found, so it gets plain hidden, which .chapter's display would override */
+.chapter[hidden]:not([hidden=until-found]){display:none}
 .chapter{display:grid; grid-template-columns:300px minmax(0,1fr); column-gap:48px; padding:0 64px; max-width:1440px; margin:0 auto}
 .ch-head{grid-column:1/-1; margin:0 -64px 40px}
 .cover{background:var(--c); color:#fff; min-height:150px; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:20px 64px 16px}
@@ -3157,8 +3159,9 @@ console.assert(Q.length === 39 && Q.every(q => q.o.length === 4 && L.includes(q.
 
 
   // Inactive chapters stay findable with Ctrl+F; a match opens its chapter.
+  const FIND = 'onbeforematch' in document.body;
   function activate(ch){
-    chapters.forEach(c => { if (c === ch) c.removeAttribute('hidden'); else c.setAttribute('hidden', 'until-found'); });
+    chapters.forEach(c => { if (c === ch) c.removeAttribute('hidden'); else c.setAttribute('hidden', FIND ? 'until-found' : ''); });
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.target === ch.id));
   }
   // Chapter switches jump instantly (a smooth scroll across a swap lands in the wrong place);
