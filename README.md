@@ -1,6 +1,6 @@
 # PSYC 1000U Final Exam Study Guide
 
-Unofficial study notes and a practice quiz for the PSYC 1000U final exam.
+Unofficial study notes and a practice quiz for the psych final exam.
 
 | Tab | Chapter |
 |---|---|
