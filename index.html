@@ -2860,6 +2860,22 @@ try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e
 if (!(st.cur >= 0 && st.cur < Q.length)) st.cur = 0;
 if (!Array.isArray(st.queue) || !st.queue.includes(st.cur)) st.queue = null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+// Each section's question order and each question's answer order are shuffled once and saved,
+// so they stay put on reload; redoing, retrying or resetting shuffles them again.
+// Answers are stored by the answer key's own letter, so scoring never depends on where an option is shown.
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const isPerm = (a, b) => Array.isArray(a) && a.length === b.length && a.map(String).sort().join() === b.map(String).sort().join();
+const BASE = SECS.map(s => s.idx.slice());
+function reshuffle(si) { st.order[si] = shuffle(BASE[si]); SECS[si].idx = st.order[si]; BASE[si].forEach(i => { st.perm[Q[i].id] = shuffle([...L]); }); }
+const hadOrder = Array.isArray(st.order);
+if (!hadOrder) st.order = [];
+if (!st.perm || typeof st.perm !== "object") st.perm = {};
+SECS.forEach((s, si) => { if (isPerm(st.order[si], BASE[si])) s.idx = st.order[si]; else reshuffle(si); });
+Q.forEach(q => { if (!isPerm(st.perm[q.id], [...L])) st.perm[q.id] = shuffle([...L]); });
+if (!hadOrder) st.cur = SECS[0].idx[0];
+save();
+const shown = (q, l) => L[st.perm[q.id].indexOf(l)];   // key letter -> the letter it's shown as
+const ORDER = () => SECS.flatMap(s => s.idx);
 const res = i => { const a = st.answers[Q[i].id]; return a ? (a === Q[i].a ? "ok" : "no") : null; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const blanks = s => esc(s).replace(/_{3,}/g, '<span class="qblank"><span class="sr">blank</span></span>');
@@ -2886,12 +2902,12 @@ function renderRail() {
 }
 
 function feedbackHTML(q, picked) {
-  const ok = picked === q.a, i = L.indexOf(picked);
+  const ok = picked === q.a, i = L.indexOf(picked), p = shown(q, picked), a = shown(q, q.a);
   return `<div class="qfb ${ok ? "ok" : "no"}">
-    <p class="qverdict">${icon(ok)}${ok ? "Correct" : `Not quite. The answer is ${q.a}.`}</p>
-    ${ok ? "" : `<p class="qpicked">You picked <b>${picked}</b>: ${esc(q.o[i])}</p>`}
-    ${!ok && q.off && q.off[picked] ? `<p><b>Why not ${picked}:</b> ${esc(q.off[picked])}</p>` : ""}
-    <p><b>${ok ? "Why" : `Why ${q.a}`}:</b> ${esc(q.why)}</p>
+    <p class="qverdict">${icon(ok)}${ok ? "Correct" : `Not quite. The answer is ${a}.`}</p>
+    ${ok ? "" : `<p class="qpicked">You picked <b>${p}</b>: ${esc(q.o[i])}</p>`}
+    ${!ok && q.off && q.off[picked] ? `<p><b>Why not ${p}:</b> ${esc(q.off[picked])}</p>` : ""}
+    <p><b>${ok ? "Why" : `Why ${a}`}:</b> ${esc(q.why)}</p>
     ${q.note ? `<p class="qnote">${esc(q.note)}</p>` : ""}
     <p class="qsrc"><a href="#${q.src}">Read it in the notes: ${esc(srcTitle(q.src))}</a></p></div>`;
 }
@@ -2899,22 +2915,23 @@ const isLast = i => st.queue ? st.queue.indexOf(i) === st.queue.length - 1 : SEC
 const nextLabel = i => !st.answers[Q[i].id] ? "Skip" : st.queue ? (isLast(i) ? "Finish retry round" : "Next mistake") : (isLast(i) ? "Finish section" : "Next question");
 function prevIndex() {
   if (st.queue) { const p = st.queue.indexOf(st.cur); return p > 0 ? st.queue[p - 1] : null; }
-  return st.cur > 0 ? st.cur - 1 : null;
+  const o = ORDER(), p = o.indexOf(st.cur);
+  return p > 0 ? o[p - 1] : null;
 }
 
 function renderQ(focus) {
   view = "q";
   const i = st.cur, q = Q[i], s = SECS[q.s], picked = st.answers[q.id];
   const dots = s.idx.map((j, k) => `<button type="button" class="qdot ${res(j) || ""}" data-go="${j}"${j === i ? ' aria-current="true"' : ""} aria-label="Question ${k + 1}${res(j) ? (res(j) === "ok" ? ", right" : ", wrong") : ""}">${k + 1}</button>`).join("");
-  const opts = q.o.map((t, k) => {
-    const l = L[k];
+  const opts = st.perm[q.id].map((l, k) => {
+    const t = q.o[L.indexOf(l)];
     let cls = "", tag = "", mark = "";
     if (picked) {
       if (l === q.a) { cls = "right"; mark = icon(true); tag = `<span class="qtag">${picked === l ? "Your answer · correct" : "Correct answer"}</span>`; }
       else if (l === picked) { cls = "wrong"; mark = icon(false); tag = `<span class="qtag">Your answer</span>`; }
       else cls = "dim";
     }
-    return `<li><button type="button" class="qopt ${cls}" data-opt="${l}"${picked ? " disabled" : ""}><span class="qkey">${l}</span><span class="qt">${esc(t)}${tag}</span><span class="qmark">${mark}</span></button></li>`;
+    return `<li><button type="button" class="qopt ${cls}" data-opt="${l}"${picked ? " disabled" : ""}><span class="qkey">${L[k]}</span><span class="qt">${esc(t)}${tag}</span><span class="qmark">${mark}</span></button></li>`;
   }).join("");
   sheet.dataset.ch = s.ch;
   sheet.innerHTML = `
@@ -2940,7 +2957,7 @@ function answer(l) {
   const ok = l === q.a;
   renderQ(false);
   sheet.querySelector(".qfb").classList.add("enter");
-  live.textContent = ok ? "Correct. " + q.why : `Not quite. The answer is ${q.a}. ${q.why}`;
+  live.textContent = ok ? "Correct. " + q.why : `Not quite. The answer is ${shown(q, q.a)}. ${q.why}`;
   const n = sheet.querySelector('[data-act="next"]');
   n.focus({preventScroll: true});
   const fb = sheet.querySelector(".qfb");
@@ -2958,7 +2975,7 @@ function next() {
     return p < st.queue.length - 1 ? go(st.queue[p + 1]) : summary(null);
   }
   const s = SECS[Q[st.cur].s];
-  return s.idx.at(-1) === st.cur ? summary(Q[st.cur].s, true) : go(st.cur + 1);
+  return s.idx.at(-1) === st.cur ? summary(Q[st.cur].s, true) : go(s.idx[s.idx.indexOf(st.cur) + 1]);
 }
 function summary(si, finished) {
   const set = si === null ? st.queue : SECS[si].idx;
@@ -2970,7 +2987,7 @@ function summary(si, finished) {
   if (si === null) st.queue = null;
   save();
   const nextSec = si === null ? null : SECS[si + 1];
-  const firstOpen = Q.findIndex((q, i) => !res(i));
+  const firstOpen = ORDER().find(i => !res(i)) ?? -1;
   sheet.dataset.ch = si === null ? "quiz" : SECS[si].ch;
   sheet.innerHTML = `<div class="qsum">
     <p class="qwhere">${si === null ? "Practice quiz" : "Section done"}</p>
@@ -2979,7 +2996,7 @@ function summary(si, finished) {
     ${missed.length ? `<p class="qmissed-head">Missed</p><ul class="qmissed">${missed.map(i => `<li><button type="button" data-go="${i}"><b>Q${SECS[Q[i].s].idx.indexOf(i) + 1}</b><span>${esc(Q[i].q.length > 120 ? Q[i].q.slice(0, 118) + "…" : Q[i].q)}</span></button></li>`).join("")}</ul>` : ""}
     <div class="qnav">
       ${nextSec ? `<button type="button" class="qbtn primary" data-act="cont" data-go="${nextSec.idx[0]}">Continue to ${esc(nextSec.t)}</button>`
-        : `<button type="button" class="qbtn primary" data-act="cont" data-go="${firstOpen === -1 ? 0 : firstOpen}">${firstOpen === -1 ? "Back to the start" : "Go to next unanswered"}</button>`}
+        : `<button type="button" class="qbtn primary" data-act="cont" data-go="${firstOpen === -1 ? SECS[0].idx[0] : firstOpen}">${firstOpen === -1 ? "Back to the start" : "Go to next unanswered"}</button>`}
       ${missed.length ? `<button type="button" class="qbtn" data-act="retrylist" data-list="${missed.join(",")}">Retry these ${missed.length}</button>` : ""}
       ${si !== null ? `<button type="button" class="qbtn quiet" data-act="redo" data-sec="${si}">Redo whole section</button>` : ""}
     </div></div>`;
@@ -3015,8 +3032,8 @@ function confetti() {
 }
 function startQueue(list) {
   if (!list.length) return;
-  list.forEach(i => delete st.answers[Q[i].id]);
-  st.queue = list.slice(); go(list[0]);
+  list.forEach(i => { delete st.answers[Q[i].id]; st.perm[Q[i].id] = shuffle([...L]); });
+  st.queue = shuffle(list); go(st.queue[0]);
 }
 function closeRail() { root.querySelector(".qrail").classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
 
@@ -3031,8 +3048,8 @@ root.addEventListener("click", e => {
   if (act === "stopq") { st.queue = null; save(); return renderQ(true); }
   if (act === "retry") return startQueue(Q.map((q, i) => i).filter(i => res(i) === "no"));
   if (act === "retrylist") return startQueue(t.dataset.list.split(",").map(Number));
-  if (act === "redo") { const s = SECS[+t.dataset.sec]; st.queue = null; s.idx.forEach(i => delete st.answers[Q[i].id]); return go(s.idx[0]); }
-  if (act === "reset") { if (confirm("Reset all progress? Your answers to all 39 questions will be cleared.")) { st = {answers: {}, cur: 0, queue: null}; save(); go(0); } return; }
+  if (act === "redo") { const si = +t.dataset.sec; st.queue = null; BASE[si].forEach(i => delete st.answers[Q[i].id]); reshuffle(si); return go(SECS[si].idx[0]); }
+  if (act === "reset") { if (confirm("Reset all progress? Your answers to all 39 questions will be cleared.")) { st = {answers: {}, cur: 0, queue: null, order: [], perm: {}}; SECS.forEach((s, si) => reshuffle(si)); go(SECS[0].idx[0]); } return; }
   if (t.dataset.go !== undefined) { const i = +t.dataset.go; if (st.queue && !st.queue.includes(i)) st.queue = null; return go(i); }
   if (t.dataset.sec !== undefined) {
     const s = SECS[+t.dataset.sec], first = s.idx.find(i => !res(i));
@@ -3045,7 +3062,7 @@ document.addEventListener("keydown", e => {
   const tag = (e.target.tagName || "").toLowerCase();
   if (tag === "input" || tag === "textarea" || tag === "select") return;
   const k = e.key.toLowerCase(), n = "1234".indexOf(e.key);
-  if (view === "q" && (L.includes(k) || n >= 0) && k.length === 1) { e.preventDefault(); return answer(L.includes(k) ? k : L[n]); }
+  if (view === "q" && (L.includes(k) || n >= 0) && k.length === 1) { e.preventDefault(); return answer(st.perm[Q[st.cur].id][L.includes(k) ? L.indexOf(k) : n]); }
   if (e.key === "ArrowRight") { e.preventDefault(); return next(); }
   if (e.key === "ArrowLeft" && view === "q") { e.preventDefault(); const p = prevIndex(); if (p !== null) go(p); return; }
   if (e.key === "Enter" && (view !== "q" || st.answers[Q[st.cur].id]) && !e.target.closest("button:not([data-act=next]), a")) { e.preventDefault(); return next(); }
