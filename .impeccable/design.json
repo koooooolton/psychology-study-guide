@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T21:07:57.919751+00:00",
+  "title": "Design System: PSYC 1000U Final Exam Study Guide",
+  "extensions": {
+    "colorMeta": {
+      "memory-ink": {
+        "role": "primary",
+        "displayName": "Memory Orange",
+        "canonical": "#c2410c",
+        "tonalRamp": [
+          "#1c0300",
+          "#4f0200",
+          "#7e1d00",
+          "#af3702",
+          "#d6613a",
+          "#f48f6f",
+          "#f7c3b3",
+          "#ffe3d5"
+        ]
+      },
+      "memory-text-light": {
+        "role": "primary",
+        "displayName": "Memory Orange Text (light)"
+      },
+      "memory-text-dark": {
+        "role": "primary",
+        "displayName": "Memory Orange Text (dark)"
+      },
+      "personality-ink": {
+        "role": "primary",
+        "displayName": "Personality Green",
+        "canonical": "#2f7d4f",
+        "tonalRamp": [
+          "#010f05",
+          "#003015",
+          "#12522f",
+          "#2b774a",
+          "#599a70",
+          "#87bd98",
+          "#bfd9c6",
+          "#e0f5e6"
+        ]
+      },
+      "personality-text-light": {
+        "role": "primary",
+        "displayName": "Personality Green Text (light)"
+      },
+      "personality-text-dark": {
+        "role": "primary",
+        "displayName": "Personality Green Text (dark)"
+      },
+      "disorders-ink": {
+        "role": "primary",
+        "displayName": "Disorders Cerise",
+        "canonical": "#b8326a",
+        "tonalRamp": [
+          "#1c010a",
+          "#4e0024",
+          "#7c1242",
+          "#ad2c63",
+          "#d15b86",
+          "#ef8aab",
+          "#f5c0cf",
+          "#ffe1ed"
+        ]
+      },
+      "disorders-text-light": {
+        "role": "primary",
+        "displayName": "Disorders Cerise Text (light)"
+      },
+      "disorders-text-dark": {
+        "role": "primary",
+        "displayName": "Disorders Cerise Text (dark)"
+      },
+      "social-ink": {
+        "role": "primary",
+        "displayName": "Social Blue",
+        "canonical": "#2c5ea8",
+        "tonalRamp": [
+          "#020a1e",
+          "#032454",
+          "#194381",
+          "#3465ad",
+          "#608aca",
+          "#8cb0e6",
+          "#c1d2ed",
+          "#e1f0ff"
+        ]
+      },
+      "social-text-light": {
+        "role": "primary",
+        "displayName": "Social Blue Text (light)"
+      },
+      "social-text-dark": {
+        "role": "primary",
+        "displayName": "Social Blue Text (dark)"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper"
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252629",
+          "#444548",
+          "#656668",
+          "#88898b",
+          "#adaeaf",
+          "#d1d1d1",
+          "#eeeeef"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted"
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark)"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule"
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule (dark)"
+      },
+      "cover-text": {
+        "role": "neutral",
+        "displayName": "Cover White"
+      }
+    },
+    "typographyMeta": {
+      "cover-numeral": {
+        "displayName": "Cover Numeral",
+        "purpose": "Chapter number on the cover band; 64px on phone."
+      },
+      "chapter-title": {
+        "displayName": "Chapter Title",
+        "purpose": "H1 in the title band."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Article H2 with its two-digit numeral; 27px on phone."
+      },
+      "subsection": {
+        "displayName": "Subsection",
+        "purpose": "Article H3."
+      },
+      "minor-heading": {
+        "displayName": "Minor Heading",
+        "purpose": "H4 and minor H3."
+      },
+      "cover-meta": {
+        "displayName": "Cover Meta",
+        "purpose": "Lecture and exam line; 13px on phone."
+      },
+      "spine": {
+        "displayName": "Spine",
+        "purpose": "Spine tab labels."
+      },
+      "margin-label": {
+        "displayName": "Margin Label",
+        "purpose": "Slide / In class / Exam tip / Try it provenance labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, 68ch measure."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Captions, tables, contents, legend."
+      }
+    },
+    "shadows": [
+      {
+        "name": "figure-keyline",
+        "value": "0 0 0 1px var(--line)",
+        "purpose": "Keyline around slide figures."
+      },
+      {
+        "name": "floating-button",
+        "value": "0 6px 18px rgb(0 0 0 / .25)",
+        "purpose": "Phone Sections button only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Anchor jumps; auto under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 900px"
+      },
+      {
+        "name": "margin-labels",
+        "value": "min-width: 1180px"
+      }
+    ],
+    "tints": [
+      {
+        "name": "in-class-tint-light",
+        "value": "color-mix(in srgb, var(--c) 9%, var(--bg))"
+      },
+      {
+        "name": "in-class-tint-dark",
+        "value": "color-mix(in srgb, var(--c) 13%, var(--bg))"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Spine Tab",
+      "kind": "nav",
+      "refersTo": "spine-tab",
+      "description": "Chapter tab in the sticky spine bar: ink chip, number, name; selected fills with the chapter ink.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\"><i></i><b>8</b> Memory</button><button class=\"ds-tab\" style=\"--c:#2f7d4f\"><i></i><b>14</b> Personality</button></nav>",
+      "css": ":host{--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#ebe9e4);--muted:light-dark(#585b63,#a6a9b0);--line:light-dark(#dedfe3,#2d3036);--c:#c2410c;--c-text:light-dark(#b23c0b,#ff9a6b);--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--cabin:\"Cabin\",\"Gill Sans\",\"Gill Sans MT\",Calibri,sans-serif;--read:\"Atkinson Hyperlegible\",system-ui,sans-serif;color-scheme:light dark} :focus-visible{outline:2px solid var(--c-text);outline-offset:2px} .ds-tabs{display:flex;border-bottom:1px solid var(--ink);background:var(--bg)} .ds-tab{display:flex;align-items:center;gap:10px;border:0;border-left:1px solid var(--ink);background:none;color:var(--ink);font:600 15px var(--cabin);padding:0 22px;min-height:56px;cursor:pointer} .ds-tab:last-child{border-right:1px solid var(--ink)} .ds-tab i{display:block;width:14px;height:26px;background:var(--c)} .ds-tab b{font-weight:700} .ds-tab:hover{background:color-mix(in srgb,var(--c) 9%,var(--bg))} .ds-tab[aria-selected=true]{background:var(--c);color:#fff} .ds-tab[aria-selected=true] i{background:#fff} .ds-tab:active{background:color-mix(in srgb,var(--c) 20%,var(--bg))}"
+    },
+    {
+      "name": "Cover Band",
+      "kind": "custom",
+      "refersTo": "cover-band",
+      "description": "Full-bleed chapter ink band with lecture and exam line and the cover numeral, then the title band closed by a 10px ink rule.",
+      "html": "<header><div class=\"ds-cover\"><p class=\"ds-meta\">Lecture 7 · Nov 13 · Chapter 8<br>Final exam · Sunday, December 13, 1–3:30 pm</p><span class=\"ds-num\">8</span></div><div class=\"ds-title\"><h1>Memory</h1></div></header>",
+      "css": ":host{--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#ebe9e4);--muted:light-dark(#585b63,#a6a9b0);--line:light-dark(#dedfe3,#2d3036);--c:#c2410c;--c-text:light-dark(#b23c0b,#ff9a6b);--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--cabin:\"Cabin\",\"Gill Sans\",\"Gill Sans MT\",Calibri,sans-serif;--read:\"Atkinson Hyperlegible\",system-ui,sans-serif;color-scheme:light dark} .ds-cover{background:var(--c);color:#fff;min-height:150px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:20px 64px 16px} .ds-meta{margin:0;font:600 15px/1.5 var(--cabin);letter-spacing:.02em} .ds-num{font:700 128px/.78 var(--cabin);letter-spacing:-.03em} .ds-title{padding:28px 64px 32px;border-bottom:10px solid var(--c);background:var(--bg);color:var(--ink)} .ds-title h1{font:700 clamp(44px,6vw,84px)/1 var(--cabin);letter-spacing:-.015em;margin:0}"
+    },
+    {
+      "name": "Contents List",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Book-style numbered contents; ink numerals, tip flag square.",
+      "html": "<nav class=\"ds-toc\"><a href=\"#\">Why memory?</a><a href=\"#\" class=\"current\">Working memory</a><a href=\"#\" class=\"tip\">Interference &amp; sleep</a></nav>",
+      "css": ":host{--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#ebe9e4);--muted:light-dark(#585b63,#a6a9b0);--line:light-dark(#dedfe3,#2d3036);--c:#c2410c;--c-text:light-dark(#b23c0b,#ff9a6b);--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--cabin:\"Cabin\",\"Gill Sans\",\"Gill Sans MT\",Calibri,sans-serif;--read:\"Atkinson Hyperlegible\",system-ui,sans-serif;color-scheme:light dark} :focus-visible{outline:2px solid var(--c-text);outline-offset:2px} .ds-toc{display:flex;flex-direction:column;counter-reset:sec;width:300px;font-family:var(--read)} .ds-toc::before{content:\"Contents\";font:700 18px var(--cabin);color:var(--ink);margin:0 0 8px} .ds-toc a{counter-increment:sec;display:flex;align-items:baseline;gap:10px;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.35;padding:6px 0} .ds-toc a::before{content:counter(sec,decimal-leading-zero);font:700 14px var(--cabin);color:var(--c-text);min-width:22px} .ds-toc a.tip::after{content:\"\";width:10px;height:10px;background:var(--c);align-self:center;margin-left:auto} .ds-toc a:hover,.ds-toc a:active{color:var(--ink)} .ds-toc a.current{color:var(--ink);font-weight:700}"
+    },
+    {
+      "name": "In-Class Note",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Said-in-lecture note on the chapter tint, labelled by pseudo-content.",
+      "html": "<div class=\"ds-lec\"><p>Chunking: rearranging info into a familiar pattern.</p></div>",
+      "css": ":host{--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#ebe9e4);--muted:light-dark(#585b63,#a6a9b0);--line:light-dark(#dedfe3,#2d3036);--c:#c2410c;--c-text:light-dark(#b23c0b,#ff9a6b);--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--cabin:\"Cabin\",\"Gill Sans\",\"Gill Sans MT\",Calibri,sans-serif;--read:\"Atkinson Hyperlegible\",system-ui,sans-serif;color-scheme:light dark} .ds-lec{background:var(--tint);padding:14px 20px 4px;color:var(--ink);font:17px/1.6 var(--read);max-width:68ch} .ds-lec::before{content:\"In class\";display:block;font:600 14px/1.4 var(--cabin);letter-spacing:.04em;color:var(--c-text);margin-bottom:6px} .ds-lec p{margin:0 0 12px}"
+    },
+    {
+      "name": "Exam Tip",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Exam tip: 3px ink top rule and a 10px filled ink square, label in chapter text ink.",
+      "html": "<div class=\"ds-tip\"><p>Know the difference between proactive and retroactive interference.</p></div>",
+      "css": ":host{--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#ebe9e4);--muted:light-dark(#585b63,#a6a9b0);--line:light-dark(#dedfe3,#2d3036);--c:#c2410c;--c-text:light-dark(#b23c0b,#ff9a6b);--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--cabin:\"Cabin\",\"Gill Sans\",\"Gill Sans MT\",Calibri,sans-serif;--read:\"Atkinson Hyperlegible\",system-ui,sans-serif;color-scheme:light dark} .ds-tip{border-top:3px solid var(--c);padding:10px 0 2px 24px;background:linear-gradient(var(--c),var(--c)) 0 17px/10px 10px no-repeat;color:var(--ink);font:17px/1.6 var(--read);max-width:68ch} .ds-tip::before{content:\"Exam tip\";display:block;font:600 14px/1.4 var(--cabin);letter-spacing:.04em;color:var(--c-text);margin-bottom:6px} .ds-tip p{margin:0}"
+    },
+    {
+      "name": "Slide Note",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Slide content in plain flow with a muted label.",
+      "html": "<div class=\"ds-slide\"><p><b class=\"ds-term\">Memory</b> = any indication that learning has persisted over time.</p></div>",
+      "css": ":host{--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#ebe9e4);--muted:light-dark(#585b63,#a6a9b0);--line:light-dark(#dedfe3,#2d3036);--c:#c2410c;--c-text:light-dark(#b23c0b,#ff9a6b);--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--cabin:\"Cabin\",\"Gill Sans\",\"Gill Sans MT\",Calibri,sans-serif;--read:\"Atkinson Hyperlegible\",system-ui,sans-serif;color-scheme:light dark} .ds-slide{color:var(--ink);font:17px/1.6 var(--read);max-width:68ch} .ds-slide::before{content:\"Slide\";display:block;font:600 14px/1.4 var(--cabin);letter-spacing:.04em;color:var(--muted);margin-bottom:6px} .ds-slide p{margin:0} .ds-term{color:var(--c-text)}"
+    },
+    {
+      "name": "Sections Button",
+      "kind": "button",
+      "refersTo": "sections-button",
+      "description": "Phone-only floating button that jumps to the contents.",
+      "html": "<button class=\"ds-fab\">Sections</button>",
+      "css": ":host{--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#ebe9e4);--muted:light-dark(#585b63,#a6a9b0);--line:light-dark(#dedfe3,#2d3036);--c:#c2410c;--c-text:light-dark(#b23c0b,#ff9a6b);--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--cabin:\"Cabin\",\"Gill Sans\",\"Gill Sans MT\",Calibri,sans-serif;--read:\"Atkinson Hyperlegible\",system-ui,sans-serif;color-scheme:light dark} :focus-visible{outline:2px solid var(--c-text);outline-offset:2px} .ds-fab{min-height:48px;padding:0 20px;border:0;background:var(--ink);color:var(--bg);font:700 15px var(--cabin);box-shadow:0 6px 18px rgb(0 0 0 / .25);cursor:pointer} .ds-fab:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))} .ds-fab:active{transform:translateY(1px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Colour-Banded Paperback",
+    "overview": "Each chapter opens like the cover of a mid-century psychology paperback: a flat band of one chapter ink, a giant chapter numeral, a white title band closed by a thick ink rule, then a numbered contents page. Past the cover, the page goes quiet. Notes read as a book page in a hyperlegible face, and the world is carried by the margin, the contents numerals and a pale wash of the chapter ink, never by containers.\n\nThe page is a single static HTML file assembled from chapter fragments: every `<section class=\"chapter\">` becomes a spine tab automatically. A fifth section, the Practice quiz (`id=\"quiz\"`), is the last spine tab: the final exam practice questions with instant marking, per-section scores and progress saved in `localStorage`.\n\nIt refuses the docs-site look: no sidebar of rounded callout boxes, no side-stripe alerts, no cards with shadows in the reading column.",
+    "keyCharacteristics": [
+      "One flat cover ink per chapter, owning spine, cover band, contents numerals, in-class tint and exam-tip marker.",
+      "White stock and near-black ink in light; warm off-white ink on near-black stock in dark.",
+      "Cabin for every structural voice; Atkinson Hyperlegible for reading text.",
+      "Provenance (Slide / In class / Exam tip / Try it) always visible, set in the margin on wide screens.",
+      "Square everywhere: no radii, no decorative shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Per Chapter Rule",
+        "body": "A chapter uses only its own ink; no chapter borrows another's, and no fifth accent is introduced for UI.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Variant Rule",
+        "body": "Fills and rules use the flat ink `--c`; type set in the ink always uses `--c-text`, so it holds AA on both grounds. Never set text in the flat ink on the dark ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The White-On-Ink Rule",
+        "body": "Anything filled with the chapter ink (cover band, active spine, pyramid apex) carries #ffffff type, in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Stock Rule",
+        "body": "Nothing in the reading column casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do scope every chapter's colour through `--c` and `--c-text` on the chapter section, so a new chapter needs one line.",
+      "Do add new chapters as a `<section class=\"chapter\" id data-title>` before the quiz section; it becomes a spine tab automatically.",
+      "Do mark provenance with the `.slide`, `.lec`, `.tip`, `.activity` classes and let the CSS write the label.",
+      "Do keep reading text at 17px/1.6 Atkinson Hyperlegible within 68ch.",
+      "Do keep slide figures on a white ground in dark mode; they are white source rasters."
+    ],
+    "donts": [
+      "Don't put rounded callout boxes, side-stripe borders or shadowed cards in the reading column.",
+      "Don't use a chapter's ink in another chapter or add a UI accent outside the four inks.",
+      "Don't set ink-coloured text with the flat `--c`; use `--c-text`.",
+      "Don't round corners.",
+      "Don't add label text such as \"Exam tip\" into note content; the label is pseudo-content."
+    ]
+  }
+}
