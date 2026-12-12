@@ -99,13 +99,13 @@ p,li,figcaption{text-wrap:pretty}
 .topbar{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--ink)}
 .topbar-inner{display:flex; align-items:stretch; min-height:56px}
 .brand{font:700 16px/1 var(--cabin); letter-spacing:.02em; display:flex; align-items:center; padding:0 28px; white-space:nowrap}
-.quiz-jump{display:none}
 .tabs{display:flex; overflow-x:auto; scrollbar-width:none}
 .tabs button{display:flex; align-items:center; gap:10px; border:0; border-left:1px solid var(--ink); background:none; color:var(--ink);
   font:600 15px var(--cabin); padding:0 22px; min-height:56px; cursor:pointer; white-space:nowrap}
 .tabs button:last-child{border-right:1px solid var(--ink)}
 .tabs button i{display:block; width:14px; height:26px; background:var(--c)}
 .tabs button b{font-weight:700}
+.tn-short{display:none}
 .tabs button:hover{background:var(--tint,color-mix(in srgb,var(--c) 9%,var(--bg)))}
 .tabs button[aria-selected="true"]{background:var(--c); color:#fff}
 .tabs button[aria-selected="true"] i{background:#fff}
@@ -146,6 +146,7 @@ main{padding:0 0 120px}
 
 /* The page */
 .content{min-width:0; padding-left:var(--gutter)}
+.qsheet{scroll-margin-top:72px}
 article{scroll-margin-top:72px; padding:0 0 48px; margin:0 0 48px; border-bottom:1px solid var(--line); max-width:calc(68ch + 40px)}
 .chapter{counter-reset:h2}
 article h2::before{counter-increment:h2; content:counter(h2,decimal-leading-zero); color:var(--c-text); margin-right:.45em}
@@ -228,17 +229,31 @@ details.video[open] summary{margin-bottom:10px}
   .ch-title .tips-index{grid-column:2; grid-row:3}
 }
 
+/* Mid widths: course name on its own row so all five tabs fit without sliding */
+@media (max-width:1240px){
+  .topbar-inner{flex-wrap:wrap}
+  .brand{width:100%; min-height:44px; border-bottom:1px solid var(--line)}
+  .tabs{width:100%}
+  article,.qsheet{scroll-margin-top:116px}
+}
+/* Phones: five equal tabs, number over a one-word name, nothing off-screen */
+@media (max-width:960px){
+  .tabs{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); overflow:visible}
+  .tabs button{flex-direction:column; justify-content:center; gap:3px; min-height:58px; padding:6px 2px; font-size:13px; line-height:1.15}
+  .tabs button:first-child{border-left:0}
+  .tabs button:last-child{border-right:0}
+  .tabs button i{width:24px; height:4px}
+  .tabs button b{font-size:16px; line-height:1}
+  .tn-full{display:none}
+  .tn-short{display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+}
+
 @media (max-width:900px){
   .chapter{display:block; padding:0 18px}
   .ch-head{margin:0 -18px 24px}
   .topbar-inner{flex-wrap:wrap}
-  .brand{width:100%; justify-content:space-between; gap:12px; padding:6px 18px; min-height:52px; border-bottom:1px solid var(--line)}
-  .quiz-jump{display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid var(--ink); color:var(--ink); font:700 15px var(--cabin); text-decoration:none}
-  .quiz-jump[aria-current]{background:#4b4f58; border-color:#4b4f58; color:#fff}
-  .tabs #tab-quiz{display:none}
-  .tabs.more{mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
-  .tabs button{min-height:48px; padding:0 16px; font-size:15px}
-  .tabs button:first-child{border-left:0}
+  .brand{width:100%; padding:12px 18px 10px; border-bottom:1px solid var(--line)}
+  article,.qsheet{scroll-margin-top:124px}
   .cover{min-height:0; flex-direction:column-reverse; align-items:stretch; gap:10px; padding:14px 18px 12px}
   .ch-meta{font-size:13px}
   .ch-num{font-size:64px; align-self:flex-end}
@@ -293,7 +308,7 @@ details.video[open] summary{margin-bottom:10px}
 .qbtn:disabled{opacity:.45; cursor:default}
 .qlink{border:0; background:none; color:var(--c-text); font:700 15px var(--cabin); text-decoration:underline; cursor:pointer; padding:8px 0; margin-left:auto}
 
-.qsheet{min-width:0; max-width:calc(68ch + 40px); scroll-margin-top:80px}
+.qsheet{min-width:0; max-width:calc(68ch + 40px)}
 .qmode{display:flex; align-items:center; gap:12px; margin:0 0 18px; padding:4px 14px; background:var(--tint,color-mix(in srgb,var(--c) 9%,var(--bg))); font:600 15px var(--cabin)}
 .qwhere{font:600 15px/1.4 var(--cabin); letter-spacing:.02em; color:var(--c-text); margin:0 0 12px}
 .qwhere b{color:var(--ink)}
@@ -476,7 +491,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
   </ol></li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s06-1.jpeg" alt="Memory as information processing: encoding → storage → retrieval." loading="lazy"><figcaption>Slide 6: Memory as information processing: encoding → storage → retrieval.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s06-1.jpeg" width="1078" height="570" style="width:min(100%, 832px)" alt="Memory as information processing: encoding → storage → retrieval." loading="lazy"><figcaption>Slide 6: Memory as information processing: encoding → storage → retrieval.</figcaption></figure>
 <h3>A Modified Three-Stage Information-Processing Model</h3>
 <div class="flow"><span>External events / sensory input</span><span>Sensory memory</span><span>Working / short-term memory</span><span>Long-term memory</span></div>
 <p class="flow-note">Encoding moves info forward → (attention → encoding) into working memory → (rehearsal / active maintenance → encoding) into long-term memory → retrieval brings it back into working memory. Automatic processing is a "back door" straight into long-term memory.</p>
@@ -491,7 +506,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Issues can happen at <b>any</b> of these stages, so info may not be encoded or may not be retrievable.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s07-0.png" alt="A modified three-stage information-processing model of memory." loading="lazy"><figcaption>Slide 7: A modified three-stage information-processing model of memory.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s07-0.png" width="1431" height="213" style="width:min(100%, 1431px)" alt="A modified three-stage information-processing model of memory." loading="lazy"><figcaption>Slide 7: A modified three-stage information-processing model of memory.</figcaption></figure>
 </article>
 
 <article id="mem-sensory">
@@ -541,7 +556,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Alan Baddeley</b> proposed the <span class="term">central executive</span> (central executive function): it focuses our attention and pulls info from long-term memory to help make sense of new info (e.g., using context for "I scream / ice cream").</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s14-0.jpg" alt="Working memory: the central executive (focuses attention) with auditory rehearsal and visual-spatial information, linked to long-term memory." loading="lazy"><figcaption>Slide 14: Working memory: the central executive (focuses attention) with auditory rehearsal and visual-spatial information, linked to long-term memory.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s14-0.jpg" width="640" height="306" style="width:min(100%, 640px)" alt="Working memory: the central executive (focuses attention) with auditory rehearsal and visual-spatial information, linked to long-term memory." loading="lazy"><figcaption>Slide 14: Working memory: the central executive (focuses attention) with auditory rehearsal and visual-spatial information, linked to long-term memory.</figcaption></figure>
 <h3>Capacity — George Miller (1956)</h3>
 <div class="slide">
 <p><i>"The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information"</i> (1956) — George Miller.</p>
@@ -597,7 +612,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Shows relearning demonstrates memory, and "repetition, repetition, repetition" helps memory.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s18-0.jpg" alt="Ebbinghaus: as rehearsal on Day 1 increases, the time needed to relearn the list on Day 2 decreases." loading="lazy"><figcaption>Slide 18: Ebbinghaus: as rehearsal on Day 1 increases, the time needed to relearn the list on Day 2 decreases.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s18-0.jpg" width="552" height="480" style="width:min(100%, 506px)" alt="Ebbinghaus: as rehearsal on Day 1 increases, the time needed to relearn the list on Day 2 decreases." loading="lazy"><figcaption>Slide 18: Ebbinghaus: as rehearsal on Day 1 increases, the time needed to relearn the list on Day 2 decreases.</figcaption></figure>
 </article>
 
 <article id="mem-ltm">
@@ -644,7 +659,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Command of <b>language</b> and a well-formed hippocampus are needed for memory formation. (Frontal lobes keep developing up to about 25.)</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s22-0.png" alt="Our two memory systems: implicit (automatic) vs. explicit (effortful)." loading="lazy"><figcaption>Slide 22: Our two memory systems: implicit (automatic) vs. explicit (effortful).</figcaption></figure>
+<figure class="fig"><img src="img/memory-s22-0.png" width="808" height="489" style="width:min(100%, 727px)" alt="Our two memory systems: implicit (automatic) vs. explicit (effortful)." loading="lazy"><figcaption>Slide 22: Our two memory systems: implicit (automatic) vs. explicit (effortful).</figcaption></figure>
 </article>
 
 <article id="mem-retrieval">
@@ -662,7 +677,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 </ul>
 </div>
 <div class="activity"><b>Activity — Santa's 9 reindeer.</b> First write the names down (recall), then pick them from a list of 14 (recognition). Correct names: <b>Dancer, Cupid, Comet, Vixen, Blitzen, Donner, Prancer, Dasher</b> + Rudolph. (Blitzen can be spelled Blixem/Blixen; Donner can be Donder/Dunder.) Fakes: Lancer, Crasher, Sunder, Thunder, Dander. Recognition is easier than recall. Did you use the song? → example of a <b>mnemonic device</b>.</div>
-<figure class="fig"><img src="img/memory-s24-0.png" alt="Recognition of former classmates’ names and pictures stays high for decades after graduation." loading="lazy"><figcaption>Slide 24: Recognition of former classmates’ names and pictures stays high for decades after graduation.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s24-0.png" width="800" height="362" style="width:min(100%, 800px)" alt="Recognition of former classmates’ names and pictures stays high for decades after graduation." loading="lazy"><figcaption>Slide 24: Recognition of former classmates’ names and pictures stays high for decades after graduation.</figcaption></figure>
 </article>
 
 <article id="mem-context">
@@ -680,7 +695,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Similar effects for <b>alcohol level</b> (learned while intoxicated → better tested intoxicated than sober; but recall is poor in general when drunk — not a recommendation) and <b>mood</b> (bad mood → remember bad things, making the mood worse; good mood → remember good things).</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s28-0.jpeg" alt="Scuba divers: greater recall when learning and testing contexts are the same." loading="lazy"><figcaption>Slide 28: Scuba divers: greater recall when learning and testing contexts are the same.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s28-0.jpeg" width="935" height="768" style="width:min(100%, 535px)" alt="Scuba divers: greater recall when learning and testing contexts are the same." loading="lazy"><figcaption>Slide 28: Scuba divers: greater recall when learning and testing contexts are the same.</figcaption></figure>
 </article>
 
 <article id="mem-forget">
@@ -700,8 +715,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Bahrick: people 3 years out of high school had forgotten most of their high school Spanish vocabulary (dropped to ~40% by year 3), but what they remembered at 3 years they still remembered at 25 and even 50 years. (Done in the U.S.; participants didn't use the language afterwards.)</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s30-0.jpeg" alt="Ebbinghaus forgetting curve: retention drops, then levels off." loading="lazy"><figcaption>Slide 30: Ebbinghaus forgetting curve: retention drops, then levels off.</figcaption></figure>
-<figure class="fig"><img src="img/memory-s31-0.jpeg" alt="Bahrick (1984): Spanish vocabulary retained over ~50 years: drops, then levels off." loading="lazy"><figcaption>Slide 31: Bahrick (1984): Spanish vocabulary retained over ~50 years: drops, then levels off.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s30-0.jpeg" width="1400" height="785" style="width:min(100%, 784px)" alt="Ebbinghaus forgetting curve: retention drops, then levels off." loading="lazy"><figcaption>Slide 30: Ebbinghaus forgetting curve: retention drops, then levels off.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s31-0.jpeg" width="1400" height="888" style="width:min(100%, 693px)" alt="Bahrick (1984): Spanish vocabulary retained over ~50 years: drops, then levels off." loading="lazy"><figcaption>Slide 31: Bahrick (1984): Spanish vocabulary retained over ~50 years: drops, then levels off.</figcaption></figure>
 <h3>Encoding Failure</h3>
 <div class="lec">
 <ul>
@@ -712,8 +727,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Often we don't know whether forgetting was an encoding failure or a retrieval failure.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s32-0.jpg" alt="Which penny is the real one? Encoding failure: we never encoded the details." loading="lazy"><figcaption>Slide 32: Which penny is the real one? Encoding failure: we never encoded the details.</figcaption></figure>
-<figure class="fig"><img src="img/memory-s38-0.png" alt="Encoding failure: information never makes it from working memory into long-term storage." loading="lazy"><figcaption>Slide 38: Encoding failure: information never makes it from working memory into long-term storage.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s32-0.jpg" width="800" height="398" style="width:min(100%, 800px)" alt="Which penny is the real one? Encoding failure: we never encoded the details." loading="lazy"><figcaption>Slide 32: Which penny is the real one? Encoding failure: we never encoded the details.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s38-0.png" width="1083" height="238" style="width:min(100%, 1083px)" alt="Encoding failure: information never makes it from working memory into long-term storage." loading="lazy"><figcaption>Slide 38: Encoding failure: information never makes it from working memory into long-term storage.</figcaption></figure>
 <h3>Retrieval Failure</h3>
 <div class="slide">
 <p>Memories stored in LTM are <b>momentarily inaccessible</b>. Example: <span class="term">Tip-of-the-tongue phenomenon</span>.</p>
@@ -724,7 +739,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Interference and motivated forgetting fall under the umbrella of retrieval failure.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s38-1.png" alt="Retrieval failure: information is stored but can’t be retrieved." loading="lazy"><figcaption>Slide 38: Retrieval failure: information is stored but can’t be retrieved.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s38-1.png" width="1082" height="244" style="width:min(100%, 1082px)" alt="Retrieval failure: information is stored but can’t be retrieved." loading="lazy"><figcaption>Slide 38: Retrieval failure: information is stored but can’t be retrieved.</figcaption></figure>
 </article>
 
 <article id="mem-interference">
@@ -737,7 +752,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <tr><td><span class="term">Positive transfer</span></td><td>—</td><td>Old learning <b>facilitates</b> learning new info</td><td>Knowing Spanish helps you learn French (more similar languages help more).</td></tr>
 </table>
 <div class="tip"><b>Exam tip from lecture:</b> it's easy to get retroactive and proactive flipped — make sure you know which is which.</div>
-<figure class="fig"><img src="img/memory-s34-0.png" alt="Retroactive interference (new info disrupts old) vs. proactive interference (old info disrupts new)." loading="lazy"><figcaption>Slide 34: Retroactive interference (new info disrupts old) vs. proactive interference (old info disrupts new).</figcaption></figure>
+<figure class="fig"><img src="img/memory-s34-0.png" width="800" height="573" style="width:min(100%, 614px)" alt="Retroactive interference (new info disrupts old) vs. proactive interference (old info disrupts new)." loading="lazy"><figcaption>Slide 34: Retroactive interference (new info disrupts old) vs. proactive interference (old info disrupts new).</figcaption></figure>
 <h3>Importance of sleep!!</h3>
 <div class="slide"><p>Sleep <b>prevents retroactive interference</b>. Therefore, it leads to better recall.</p></div>
 <div class="lec">
@@ -747,7 +762,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Insomnia / sleep apnea disrupt this; appropriate medication or an apnea machine could help. (Consolidation during sleep is one theory — consciousness chapter.)</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s35-0.png" alt="Recall of syllables after sleep vs. after remaining awake: without interfering events, recall is better." loading="lazy"><figcaption>Slide 35: Recall of syllables after sleep vs. after remaining awake: without interfering events, recall is better.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s35-0.png" width="1080" height="546" style="width:min(100%, 870px)" alt="Recall of syllables after sleep vs. after remaining awake: without interfering events, recall is better." loading="lazy"><figcaption>Slide 35: Recall of syllables after sleep vs. after remaining awake: without interfering events, recall is better.</figcaption></figure>
 </article>
 
 <article id="mem-motivated">
@@ -774,7 +789,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <div class="lec">
 <p>Sensory memory holds everything momentarily in amazing detail → only what's noticed goes to working memory → only what's encoded/rehearsed enters long-term storage → only some is retrieved (interference, retrieval cues, moods). <b>Encoding failure</b> = never got from working memory into long-term memory. <b>Retrieval failure</b> = it was encoded, but you can't pull it out.</p>
 </div>
-<figure class="fig"><img src="img/memory-s37-0.jpg" alt="Forgetting can occur at any memory stage: fewer information bits survive each step." loading="lazy"><figcaption>Slide 37: Forgetting can occur at any memory stage: fewer information bits survive each step.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s37-0.jpg" width="732" height="1015" style="width:min(100%, 317px)" alt="Forgetting can occur at any memory stage: fewer information bits survive each step." loading="lazy"><figcaption>Slide 37: Forgetting can occur at any memory stage: fewer information bits survive each step.</figcaption></figure>
 </article>
 
 <article id="mem-amnesia">
@@ -790,7 +805,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 </table>
 <div class="tip"><b>Exam tip:</b> very easy to mix these up. <b>Retro</b>grade = old memories lost; <b>antero</b>grade = new memories can't be formed. (Prof noted the slide lists them in the opposite order.)</div>
 <div class="lec"><p>Severe memory loss can also come from conditions like dementia, but amnesia is from brain damage/trauma (e.g., a head injury in a car accident).</p></div>
-<figure class="fig"><img src="img/memory-s39-0.png" alt="Retrograde amnesia (old memories lost) vs. anterograde amnesia (can’t form new memories)." loading="lazy"><figcaption>Slide 39: Retrograde amnesia (old memories lost) vs. anterograde amnesia (can’t form new memories).</figcaption></figure>
+<figure class="fig"><img src="img/memory-s39-0.png" width="722" height="600" style="width:min(100%, 529px)" alt="Retrograde amnesia (old memories lost) vs. anterograde amnesia (can’t form new memories)." loading="lazy"><figcaption>Slide 39: Retrograde amnesia (old memories lost) vs. anterograde amnesia (can’t form new memories).</figcaption></figure>
 </article>
 
 <article id="mem-serial">
@@ -812,7 +827,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>5–9 words is the "magic number" expectation; exceeding it likely means you used a mnemonic (e.g., categories = retrieval cue). Organizing related words meaningfully enhances recall.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/memory-s43-0.jpg" alt="Serial position effect: immediate recall favours the last items (recency); later recall favours the first items (primacy)." loading="lazy"><figcaption>Slide 43: Serial position effect: immediate recall favours the last items (recency); later recall favours the first items (primacy).</figcaption></figure>
+<figure class="fig"><img src="img/memory-s43-0.jpg" width="1100" height="458" style="width:min(100%, 1056px)" alt="Serial position effect: immediate recall favours the last items (recency); later recall favours the first items (primacy)." loading="lazy"><figcaption>Slide 43: Serial position effect: immediate recall favours the last items (recency); later recall favours the first items (primacy).</figcaption></figure>
 </article>
 
 <article id="mem-flashbulb">
@@ -893,8 +908,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <p><b>False Memories:</b> "People have recalled nonexistent broken glass and tape recorders, a clean-shaven man as having a moustache, straight hair as curly, stop signs as yield signs, hammers as screwdrivers, and even something as large and conspicuous as a barn in a bucolic scene that contained no buildings at all." (<b>Loftus and Ketcham, 1991</b>)</p>
 <p>Our memories can be altered in powerful ways, even leading to false memories that we have great confidence in, believing them to be true.</p>
 </div>
-<figure class="fig"><img src="img/memory-s51-0.jpg" alt="The leading question (“smashed into”) changes the memory of the accident." loading="lazy"><figcaption>Slide 51: The leading question (“smashed into”) changes the memory of the accident.</figcaption></figure>
-<figure class="fig"><img src="img/memory-s53-1.png" alt="% reporting broken glass a week later: Group A (hit) 14% vs. Group B (smashed into) 32%." loading="lazy"><figcaption>Slide 53: % reporting broken glass a week later: Group A (hit) 14% vs. Group B (smashed into) 32%.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s51-0.jpg" width="640" height="213" style="width:min(100%, 640px)" alt="The leading question (“smashed into”) changes the memory of the accident." loading="lazy"><figcaption>Slide 51: The leading question (“smashed into”) changes the memory of the accident.</figcaption></figure>
+<figure class="fig"><img src="img/memory-s53-1.png" width="1200" height="570" style="width:min(100%, 926px)" alt="% reporting broken glass a week later: Group A (hit) 14% vs. Group B (smashed into) 32%." loading="lazy"><figcaption>Slide 53: % reporting broken glass a week later: Group A (hit) 14% vs. Group B (smashed into) 32%.</figcaption></figure>
 </article>
 
 <article id="mem-improve">
@@ -1038,7 +1053,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <p class="small">Lecture: the moral component; internalizes social standards of right/wrong from parents, teachers, older siblings, friends. Emerges out of the ego around <b>ages 3–5</b> (needs language). Pushes for <b>ideal</b> behaviour; can become irrational in striving for moral perfection → excessive <b>guilt or shame</b>.</p></div>
 </div>
 <div class="lec"><p>In pop culture the id gets a bad rap, but according to Freud an overly strong superego can be problematic too.</p></div>
-<figure class="fig"><img src="img/personality-s09-0.jpg" alt="Freud’s iceberg model: ego (mostly conscious), superego (internalized ideals), id (unconscious energy)." loading="lazy"><figcaption>Slide 9: Freud’s iceberg model: ego (mostly conscious), superego (internalized ideals), id (unconscious energy).</figcaption></figure>
+<figure class="fig"><img src="img/personality-s09-0.jpg" width="1083" height="886" style="width:min(100%, 537px)" alt="Freud’s iceberg model: ego (mostly conscious), superego (internalized ideals), id (unconscious energy)." loading="lazy"><figcaption>Slide 9: Freud’s iceberg model: ego (mostly conscious), superego (internalized ideals), id (unconscious energy).</figcaption></figure>
 </article>
 
 <article id="per-stages">
@@ -1058,7 +1073,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <tr><td><b>Latency</b><br>6 years to puberty</td><td>A phase of dormant sexual feelings</td><td>Sexual feelings repressed/dormant; no pleasure area or conflict — "kids are just being kids."</td></tr>
 <tr><td><b>Genital</b><br>puberty on</td><td>Maturation of sexual interests</td><td>Develop mature sexual interests and intimate relationships. Fixation → sexual interests may not mature; relationships based on sex rather than long-term commitment.</td></tr>
 </table>
-<figure class="fig"><img src="img/personality-s12-0.jpeg" alt="Summary of Freud’s psychosexual stages and the symptoms of fixation at each." loading="lazy"><figcaption>Slide 12: Summary of Freud’s psychosexual stages and the symptoms of fixation at each.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s12-0.jpeg" width="663" height="600" style="width:min(100%, 486px)" alt="Summary of Freud’s psychosexual stages and the symptoms of fixation at each." loading="lazy"><figcaption>Slide 12: Summary of Freud’s psychosexual stages and the symptoms of fixation at each.</figcaption></figure>
 <h3>Oedipus &amp; Electra Complex; Identification</h3>
 <div class="slide">
 <ul>
@@ -1187,8 +1202,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <p>Developed by <b>Hermann Rorschach</b>. Seeks to identify inner feelings by analyzing how people interpret a series of <b>10</b> fairly ambiguous inkblots.</p>
 <p class="small">Lecture: Swiss psychoanalyst; based on a childhood game of folding ink on paper. Most widely used/well-known projective test over the decades (very popular in the 1960s) but becoming less common. E.g., seeing a predatory animal or weapon → possible aggressive tendencies. Go with your first instinct; clinicians look at trends across all 10. (Google Doodle, Nov 8, 2013 — his 129th birthday.)</p></div>
 </div>
-<figure class="fig"><img src="img/personality-s26-0.jpeg" alt="Thematic Apperception Test (TAT): people tell a story about an ambiguous scene." loading="lazy"><figcaption>Slide 26: Thematic Apperception Test (TAT): people tell a story about an ambiguous scene.</figcaption></figure>
-<figure class="fig"><img src="img/personality-s28-0.jpeg" alt="Example Rorschach inkblot." loading="lazy"><figcaption>Slide 28: Example Rorschach inkblot.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s26-0.jpeg" width="1537" height="693" style="width:min(100%, 975px)" alt="Thematic Apperception Test (TAT): people tell a story about an ambiguous scene." loading="lazy"><figcaption>Slide 26: Thematic Apperception Test (TAT): people tell a story about an ambiguous scene.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s28-0.jpeg" width="726" height="600" style="width:min(100%, 532px)" alt="Example Rorschach inkblot." loading="lazy"><figcaption>Slide 28: Example Rorschach inkblot.</figcaption></figure>
 <h3>Inkblot Tests: Criticisms</h3>
 <div class="slide">
 <ul>
@@ -1235,7 +1250,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Self-actualization scale example:</b> 10 statements on a 5-point Likert scale (strongly disagree → strongly agree). Higher scores = greater life satisfaction, self-acceptance, positive relations, personal growth, purpose in life, more self-transcendent experiences, creativity. Items like "I often feel gratitude for the good in my life…", "I take responsibility for my actions", "I often have a clear perception of reality", "I bring a generally creative attitude to all my work."</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/personality-s32-0.jpg" alt="Example of a self-actualization scale (CSAS, Kaufman 2018)." loading="lazy"><figcaption>Slide 32: Example of a self-actualization scale (CSAS, Kaufman 2018).</figcaption></figure>
+<figure class="fig"><img src="img/personality-s32-0.jpg" width="1083" height="1079" style="width:min(100%, 441px)" alt="Example of a self-actualization scale (CSAS, Kaufman 2018)." loading="lazy"><figcaption>Slide 32: Example of a self-actualization scale (CSAS, Kaufman 2018).</figcaption></figure>
 <h3>Person-Centered Perspective — Rogers</h3>
 <div class="slide">
 <p>According to Carl Rogers, we only achieve self-actualization in a <b>growth-promoting climate</b> that requires 3 conditions: <b>Genuineness · Acceptance · Empathy</b>.</p>
@@ -1300,7 +1315,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <h3>Eysencks' Two Dimensions</h3>
 <div class="slide"><p><b>Hans and Sybil Eysenck</b> suggested personality could be reduced to two polar dimensions: <b>extraversion–introversion</b> and <b>emotional stability–instability</b>.</p></div>
 <div class="lec"><p>Plotted on x (introversion–extraversion) and y (stable–unstable). E.g., extraverted + unstable → aggressive, excitable, impulsive, optimistic; introverted + stable → thoughtful, careful, passive, controlled, even-tempered.</p></div>
-<figure class="fig"><img src="img/personality-s38-0.jpg" alt="The Eysencks’ two dimensions: introverted–extraverted and stable–unstable." loading="lazy"><figcaption>Slide 38: The Eysencks’ two dimensions: introverted–extraverted and stable–unstable.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s38-0.jpg" width="479" height="480" style="width:min(100%, 439px)" alt="The Eysencks’ two dimensions: introverted–extraverted and stable–unstable." loading="lazy"><figcaption>Slide 38: The Eysencks’ two dimensions: introverted–extraverted and stable–unstable.</figcaption></figure>
 </article>
 
 <article id="per-big5">
@@ -1326,8 +1341,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <tr><td><b>E</b>xtraversion ↔ Introversion</td><td>Outgoing, sociable, upbeat, friendly, assertive, gregarious. Low = shy, reserved.</td><td>I'm the life of the party. I don't mind being the center of attention. I start conversations. I talk to a lot of different people at parties.</td><td>I don't talk a lot. I keep in the background. I think a lot before I speak or act. I'm quiet around strangers.</td></tr>
 </table>
 <div class="lec"><p><b>Brief Big 5 scale example:</b> 10 items, two per trait (e.g., items 5 and 10 = openness), rated "very inaccurate" to "very accurate"; no reverse-coded items. Just one of many scales (some 100+ items, some paid).</p></div>
-<figure class="fig"><img src="img/personality-s40-0.jpg" alt="The Big Five personality factors. Memory tip: picture a CANOE." loading="lazy"><figcaption>Slide 40: The Big Five personality factors. Memory tip: picture a CANOE.</figcaption></figure>
-<figure class="fig"><img src="img/personality-s41-0.jpg" alt="Example of a brief Big Five scale with its scoring guide." loading="lazy"><figcaption>Slide 41: Example of a brief Big Five scale with its scoring guide.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s40-0.jpg" width="640" height="283" style="width:min(100%, 640px)" alt="The Big Five personality factors. Memory tip: picture a CANOE." loading="lazy"><figcaption>Slide 40: The Big Five personality factors. Memory tip: picture a CANOE.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s41-0.jpg" width="1083" height="859" style="width:min(100%, 554px)" alt="Example of a brief Big Five scale with its scoring guide." loading="lazy"><figcaption>Slide 41: Example of a brief Big Five scale with its scoring guide.</figcaption></figure>
 </article>
 
 <article id="per-big5research">
@@ -1371,7 +1386,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Spaces:</b> people who seem likable on social media also seem more likable in person; living/working spaces offer clues to extraversion, agreeableness, conscientiousness, openness.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/personality-s44-0.png" alt="Trait score correlations over 7 years rise with age: personality stabilizes." loading="lazy"><figcaption>Slide 44: Trait score correlations over 7 years rise with age: personality stabilizes.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s44-0.png" width="1078" height="600" style="width:min(100%, 790px)" alt="Trait score correlations over 7 years rise with age: personality stabilizes." loading="lazy"><figcaption>Slide 44: Trait score correlations over 7 years rise with age: personality stabilizes.</figcaption></figure>
 </article>
 
 <article id="per-socialcog">
@@ -1402,7 +1417,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Reciprocal determinism = interaction and mutual influence of <b>behaviour, internal personal factors, and environmental factors</b> (interlocking). <b>Rock climbing example:</b> your thoughts/feelings about risk (internal) → you seek friends who like risky activities (environment) → you learn to rock climb (behaviour) — all influence one another.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/personality-s48-0.jpg" alt="Reciprocal determinism example: behaviour, internal personal factors and environmental factors all influence each other." loading="lazy"><figcaption>Slide 48: Reciprocal determinism example: behaviour, internal personal factors and environmental factors all influence each other.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s48-0.jpg" width="1100" height="486" style="width:min(100%, 995px)" alt="Reciprocal determinism example: behaviour, internal personal factors and environmental factors all influence each other." loading="lazy"><figcaption>Slide 48: Reciprocal determinism example: behaviour, internal personal factors and environmental factors all influence each other.</figcaption></figure>
 <h3>Biopsychosocial Approach</h3>
 <div class="slide"><p>Personality emerges from an <b>interplay of external and internal influences</b>.</p></div>
 <div class="grid3">
@@ -1421,7 +1436,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Expectations and interpretations</li>
 <li>Learned responses</li></ul></div>
 </div>
-<figure class="fig"><img src="img/personality-s49-0.jpg" alt="Biopsychosocial approach to personality." loading="lazy"><figcaption>Slide 49: Biopsychosocial approach to personality.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s49-0.jpg" width="640" height="376" style="width:min(100%, 640px)" alt="Biopsychosocial approach to personality." loading="lazy"><figcaption>Slide 49: Biopsychosocial approach to personality.</figcaption></figure>
 </article>
 
 <article id="per-control">
@@ -1463,7 +1478,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Humans exposed to uncontrollable bad events → perceived lack of control → generalized helpless behaviour (giving up easily). It's not permanent — people can come out of it.</li>
 </ul>
 </div>
-<figure class="fig"><img src="img/personality-s52-0.jpeg" alt="Learned helplessness: uncontrollable bad events → perceived lack of control → generalized helpless behaviour." loading="lazy"><figcaption>Slide 52: Learned helplessness: uncontrollable bad events → perceived lack of control → generalized helpless behaviour.</figcaption></figure>
+<figure class="fig"><img src="img/personality-s52-0.jpeg" width="1400" height="826" style="width:min(100%, 745px)" alt="Learned helplessness: uncontrollable bad events → perceived lack of control → generalized helpless behaviour." loading="lazy"><figcaption>Slide 52: Learned helplessness: uncontrollable bad events → perceived lack of control → generalized helpless behaviour.</figcaption></figure>
 </article>
 
 <article id="per-ssb">
@@ -1575,7 +1590,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <div class="card"><h4>3. Personal distress</h4><p>The person's subjective pain and suffering.</p><p class="small">Ex: someone with depression describing their suffering to friends, family, professionals.</p></div>
 </div>
 <div class="lec"><p>These are <b>not hard-and-fast rules</b>: someone can be diagnosed meeting only 2 of 3, or even just 1 if severe enough (e.g., strong personal distress). Somewhat up to the clinician.</p></div>
-<figure class="fig"><img src="img/disorders-s07-0.png" alt="Biopsychosocial approach to psychological disorders." loading="lazy"><figcaption>Slide 7: Biopsychosocial approach to psychological disorders.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s07-0.png" width="1075" height="657" style="width:min(100%, 719px)" alt="Biopsychosocial approach to psychological disorders." loading="lazy"><figcaption>Slide 7: Biopsychosocial approach to psychological disorders.</figcaption></figure>
 </article>
 
 <article id="dis-dsm">
@@ -1654,8 +1669,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Fear of flying usually stems from fear of heights + enclosed spaces. Handguns: most don't react strongly unless they had a very negative experience. Clowns: strangers with masked faces and/or childhood experiences. (Prof fears butterflies and moths.)</li>
 </ul></div>
 
-<figure class="fig"><img src="img/disorders-s13-0.png" alt="Some fears and phobias: % of people surveyed with each fear vs. phobia." loading="lazy"><figcaption>Slide 13: Some fears and phobias: % of people surveyed with each fear vs. phobia.</figcaption></figure>
-<figure class="fig"><img src="img/disorders-s13-1.png" alt="Some fears and phobias (second chart on the slide)." loading="lazy"><figcaption>Slide 13: Some fears and phobias (second chart on the slide).</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s13-0.png" width="1083" height="397" style="width:min(100%, 1083px)" alt="Some fears and phobias: % of people surveyed with each fear vs. phobia." loading="lazy"><figcaption>Slide 13: Some fears and phobias: % of people surveyed with each fear vs. phobia.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s13-1.png" width="965" height="381" style="width:min(100%, 965px)" alt="Some fears and phobias (second chart on the slide)." loading="lazy"><figcaption>Slide 13: Some fears and phobias (second chart on the slide).</figcaption></figure>
 <h3>Phobias with separate DSM diagnoses</h3>
 <div class="slide">
 <p>Most phobias are labeled "specific phobia" in the DSM, but some are so common they get separate diagnoses:</p>
@@ -1679,7 +1694,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Must stay relaxed at each stage before moving on — <b>you can't be anxious and relaxed at the same time</b>, so relaxation replaces anxiety.</li>
 <li>Must be carefully controlled — if something goes wrong (snake bites someone), it could reinforce the phobia. <b>Virtual reality</b> helps (e.g., a simulated flight with no surprise turbulence).</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s15-0.jpg" alt="Systematic desensitization: a fear hierarchy from string → worm → snake → handling a real snake." loading="lazy"><figcaption>Slide 15: Systematic desensitization: a fear hierarchy from string → worm → snake → handling a real snake.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s15-0.jpg" width="1100" height="252" style="width:min(100%, 1100px)" alt="Systematic desensitization: a fear hierarchy from string → worm → snake → handling a real snake." loading="lazy"><figcaption>Slide 15: Systematic desensitization: a fear hierarchy from string → worm → snake → handling a real snake.</figcaption></figure>
 </article>
 
 <article id="dis-ocd">
@@ -1758,7 +1773,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Phobias are the most frequently experienced disorder</b>, but <b>depression is the #1 reason people seek mental health services</b> — you can adjust your life to avoid snakes, but you can't adjust around depression.</li>
 <li>Lifetime: ~<b>12% of Canadians</b> and ~<b>17% of Americans</b> will experience depression (may not persist).</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s21-0.jpeg" alt="Depression: emotional, cognitive, motivational and somatic symptoms." loading="lazy"><figcaption>Slide 21: Depression: emotional, cognitive, motivational and somatic symptoms.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s21-0.jpeg" width="1100" height="788" style="width:min(100%, 614px)" alt="Depression: emotional, cognitive, motivational and somatic symptoms." loading="lazy"><figcaption>Slide 21: Depression: emotional, cognitive, motivational and somatic symptoms.</figcaption></figure>
 </article>
 
 <article id="dis-depcause">
@@ -1772,8 +1787,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <tr><td><b>Rogers</b></td><td><b>Discrepancies</b> between ideal self and actual self → depression. Therapy: make the ideal more realistic and/or raise the person's view of themselves.</td></tr>
 <tr><td><b>Cognitive</b></td><td>See explanatory style below; also <b>learned helplessness</b> and <b>rumination</b>.</td></tr>
 </table>
-<figure class="fig"><img src="img/disorders-s23-0.png" alt="Heritability estimates (bars in this order): bipolar disorder, schizophrenia, anorexia nervosa, major depressive disorder, generalized anxiety disorder." loading="lazy"><figcaption>Slide 23: Heritability estimates (bars in this order): bipolar disorder, schizophrenia, anorexia nervosa, major depressive disorder, generalized anxiety disorder.</figcaption></figure>
-<figure class="fig"><img src="img/disorders-s23-1.png" alt="Source note for the heritability chart (Bienvenu, Davydow &amp; Kendler, 2011)." loading="lazy"><figcaption>Slide 23: Source note for the heritability chart (Bienvenu, Davydow &amp; Kendler, 2011).</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s23-0.png" width="441" height="458" style="width:min(100%, 423px)" alt="Heritability estimates (bars in this order): bipolar disorder, schizophrenia, anorexia nervosa, major depressive disorder, generalized anxiety disorder." loading="lazy"><figcaption>Slide 23: Heritability estimates (bars in this order): bipolar disorder, schizophrenia, anorexia nervosa, major depressive disorder, generalized anxiety disorder.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s23-1.png" width="519" height="210" style="width:min(100%, 519px)" alt="Source note for the heritability chart (Bienvenu, Davydow &amp; Kendler, 2011)." loading="lazy"><figcaption>Slide 23: Source note for the heritability chart (Bienvenu, Davydow &amp; Kendler, 2011).</figcaption></figure>
 <h3>Cognitive causes — explanatory style</h3>
 <div class="lec"><ul>
 <li>Failed a test: <b>external</b> blame ("it was unfair") → more likely to feel <b>angry</b>; <b>internal</b> blame → more likely to feel stupid/<b>depressed</b>.</li>
@@ -1791,7 +1806,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Rumination</b>: women more likely to ruminate, linked to their higher risk. Some focus on a problem is adaptive; a cycle you can't stop raises risk.</li>
 <li>Much of this research is <b>correlational</b> — do ruminators become depressed, or do depressed people ruminate? Hard to determine cause and effect.</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s24-0.jpg" alt="Explanatory style after a breakup: stable/global/internal → depression; temporary/specific/external → successful coping." loading="lazy"><figcaption>Slide 24: Explanatory style after a breakup: stable/global/internal → depression; temporary/specific/external → successful coping.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s24-0.jpg" width="1077" height="918" style="width:min(100%, 516px)" alt="Explanatory style after a breakup: stable/global/internal → depression; temporary/specific/external → successful coping." loading="lazy"><figcaption>Slide 24: Explanatory style after a breakup: stable/global/internal → depression; temporary/specific/external → successful coping.</figcaption></figure>
 </article>
 
 <article id="dis-bipolar">
@@ -1810,7 +1825,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Much <b>less common</b> than depression but usually <b>more dysfunctional</b> and harder to treat.</li>
 <li><b>PET scan</b> ("The ups and downs"): brain energy use rises and falls with emotional switches. Depression = slowed brain activity, less frontal lobe activation, scarce norepinephrine and serotonin. Mania = increased activity in the brain's <b>reward center</b>. (Depressed May 17 → manic May 18 → depressed May 27.)</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s26-0.jpg" alt="The ups and downs of bipolar disorder: brain activity in depressed vs. manic states." loading="lazy"><figcaption>Slide 26: The ups and downs of bipolar disorder: brain activity in depressed vs. manic states.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s26-0.jpg" width="1094" height="502" style="width:min(100%, 958px)" alt="The ups and downs of bipolar disorder: brain activity in depressed vs. manic states." loading="lazy"><figcaption>Slide 26: The ups and downs of bipolar disorder: brain activity in depressed vs. manic states.</figcaption></figure>
 </article>
 
 <article id="dis-cbt">
@@ -1837,7 +1852,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Dysfunctional thought record</b>: track the situation, automatic thoughts, emotions, then an alternative (healthier) response and outcome — to see the link between automatic thoughts and emotions.</li>
 <li>Q: what causes the negative thoughts? A combination — series of bad events (learned helplessness), upbringing, learning from others, genetics. Q: is it always heredity? No — ~37% estimate leaves a lot to cognition and environment. Often treat multiple ways (e.g., CBT + medication).</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s27-1.jpeg" alt="Cognitive therapy: changing “I’m worthless!” to “I’m learning.”" loading="lazy"><figcaption>Slide 27: Cognitive therapy: changing “I’m worthless!” to “I’m learning.”</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s27-1.jpeg" width="862" height="568" style="width:min(100%, 667px)" alt="Cognitive therapy: changing “I’m worthless!” to “I’m learning.”" loading="lazy"><figcaption>Slide 27: Cognitive therapy: changing “I’m worthless!” to “I’m learning.”</figcaption></figure>
 </article>
 
 <article id="dis-deptx">
@@ -1863,7 +1878,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Apply strong or mild electricity or magnetic energy to the skull's surface or directly to neurons. Four main ones in use (summary slide).</li>
 <li><span class="term">Transcranial direct current stimulation (tDCS)</span>: weak <b>1–2 milliamp</b> current to the scalp vs. ECT's ~<b>800 milliamps</b> (~400× less). Skeptics say too weak to penetrate the brain, but research suggests it's <b>modestly effective</b> for depression and OCD.</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s32-0.jpg" alt="ECT, tDCS, TMS and deep brain stimulation (DBS)." loading="lazy"><figcaption>Slide 32: ECT, tDCS, TMS and deep brain stimulation (DBS).</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s32-0.jpg" width="1100" height="388" style="width:min(100%, 1100px)" alt="ECT, tDCS, TMS and deep brain stimulation (DBS)." loading="lazy"><figcaption>Slide 32: ECT, tDCS, TMS and deep brain stimulation (DBS).</figcaption></figure>
 </article>
 
 <article id="dis-schizo">
@@ -1897,7 +1912,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <p><b>Types of delusions:</b> <b>persecutory</b> (FBI after me — often tied to <b>grandiose</b>: "I'm important, so people are after me"; "I am the Messiah"); <b>being controlled</b> (aliens controlling me); <b>thought broadcasting</b> (thoughts broadcast over the internet); <b>thought insertion</b> (others inserting thoughts); <b>thought withdrawal</b> ("my mom steals my thoughts while I sleep"); <b>guilt or sin</b> (higher risk of <b>falsely confessing</b> to crimes on the news); <b>somatic</b> (intestines replaced with snakes).</p>
 <p><b>Louis Wain paintings:</b> six paintings of his cat getting increasingly abstract as his schizophrenia worsened — shows how perceptions can be altered (he painted what he saw).</p>
 </div>
-<figure class="fig"><img src="img/disorders-s36-0.jpeg" alt="Louis Wain’s cat paintings." loading="lazy"><figcaption>Slide 36: Louis Wain’s cat paintings.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s36-0.jpeg" width="500" height="426" style="width:min(100%, 500px)" alt="Louis Wain’s cat paintings." loading="lazy"><figcaption>Slide 36: Louis Wain’s cat paintings.</figcaption></figure>
 </article>
 
 <article id="dis-schizotx">
@@ -1916,9 +1931,9 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Brain: enlarged <b>ventricles</b> (fluid-filled areas), shrinkage/thinning of cerebral tissue, <b>excess dopamine receptors</b> — why cocaine (raises dopamine) can trigger onset in predisposed people.</li>
 <li><b>Chronic (slow-developing)</b> schizophrenia is <b>harder to treat</b> than <b>acute (rapidly developing)</b>; acute follows particular life stresses and has more <b>positive</b> symptoms. Develops on average <b>4 years earlier in men</b>; men more likely to have negative symptoms and chronic schizophrenia.</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s37-0.jpeg" alt="Causes of schizophrenia: biological factors and psychological &amp; social factors." loading="lazy"><figcaption>Slide 37: Causes of schizophrenia: biological factors and psychological &amp; social factors.</figcaption></figure>
-<figure class="fig"><img src="img/disorders-s38-0.png" alt="Schizophrenia risk for twins of those diagnosed: identical vs. fraternal twins." loading="lazy"><figcaption>Slide 38: Schizophrenia risk for twins of those diagnosed: identical vs. fraternal twins.</figcaption></figure>
-<figure class="fig"><img src="img/disorders-s39-0.jpg" alt="Enlarged ventricles: (a) no schizophrenia vs. (b) schizophrenia." loading="lazy"><figcaption>Slide 39: Enlarged ventricles: (a) no schizophrenia vs. (b) schizophrenia.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s37-0.jpeg" width="567" height="600" style="width:min(100%, 415px)" alt="Causes of schizophrenia: biological factors and psychological &amp; social factors." loading="lazy"><figcaption>Slide 37: Causes of schizophrenia: biological factors and psychological &amp; social factors.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s38-0.png" width="1080" height="514" style="width:min(100%, 924px)" alt="Schizophrenia risk for twins of those diagnosed: identical vs. fraternal twins." loading="lazy"><figcaption>Slide 38: Schizophrenia risk for twins of those diagnosed: identical vs. fraternal twins.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s39-0.jpg" width="736" height="448" style="width:min(100%, 722px)" alt="Enlarged ventricles: (a) no schizophrenia vs. (b) schizophrenia." loading="lazy"><figcaption>Slide 39: Enlarged ventricles: (a) no schizophrenia vs. (b) schizophrenia.</figcaption></figure>
 <h3>Treatment for Schizophrenia</h3>
 <div class="slide">
 <ul>
@@ -1970,7 +1985,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <h3>Development of DID (if it exists)</h3>
 <div class="flow"><span>Severe trauma in early childhood (physical/sexual abuse, or witnessing it)</span><span>Psychological escape: imagining a new identity, possibly self-hypnosis, other dissociative experiences</span><span>Distinct memories, unique feelings, beginnings of new identities</span><span>Severe stress in adulthood (sudden trauma, emotional conflict, chronic anxiety)</span><span>Dissociated identities reappear as altered personalities</span></div>
 <div class="lec"><p>Many children experience severe trauma without developing DID, so (like schizophrenia) there must also be a <b>predisposition</b>.</p></div>
-<figure class="fig"><img src="img/disorders-s45-0.jpg" alt="Development of DID." loading="lazy"><figcaption>Slide 45: Development of DID.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s45-0.jpg" width="1100" height="689" style="width:min(100%, 702px)" alt="Development of DID." loading="lazy"><figcaption>Slide 45: Development of DID.</figcaption></figure>
 </article>
 
 <article id="dis-pers-eat">
@@ -1990,7 +2005,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <h2>Orientations to Therapy — Insight Therapies</h2>
 <div class="lec"><p>Three approaches: <b>insight</b>, <b>behavioural</b>, and <b>biomedical</b> therapies. Only ones not already covered are discussed.</p></div>
 <div class="slide"><p><b>Four major forms of insight therapy:</b> Psychoanalytical · Humanistic · Cognitive · Group-Based</p></div>
-<figure class="fig"><img src="img/disorders-s48-0.jpeg" alt="Overview of the three approaches to therapy: insight, behaviour, biomedical." loading="lazy"><figcaption>Slide 48: Overview of the three approaches to therapy: insight, behaviour, biomedical.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s48-0.jpeg" width="800" height="564" style="width:min(100%, 624px)" alt="Overview of the three approaches to therapy: insight, behaviour, biomedical." loading="lazy"><figcaption>Slide 48: Overview of the three approaches to therapy: insight, behaviour, biomedical.</figcaption></figure>
 <h3>Psychoanalysis</h3>
 <div class="slide">
 <p>Freudian therapy designed to <b>bring unconscious conflicts into consciousness</b>.</p>
@@ -2109,7 +2124,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Many disorders improve over time even without treatment. Therapy needs the right client–clinician fit; drugs also involve trial and error.</li>
 <li>Consensus: psychotherapy is effective overall.</li>
 </ul></div>
-<figure class="fig"><img src="img/disorders-s61-0.jpeg" alt="Outcome research: 80% of untreated people have poorer outcomes than the average treated person." loading="lazy"><figcaption>Slide 61: Outcome research: 80% of untreated people have poorer outcomes than the average treated person.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s61-0.jpeg" width="1400" height="927" style="width:min(100%, 664px)" alt="Outcome research: 80% of untreated people have poorer outcomes than the average treated person." loading="lazy"><figcaption>Slide 61: Outcome research: 80% of untreated people have poorer outcomes than the average treated person.</figcaption></figure>
 </article>
 
 <article id="dis-biomed">
@@ -2167,7 +2182,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 </ul>
 </div>
 <div class="lec"><p>Avoid a one-size-fits-all approach. Reflect on what would work best for you; it's okay if a therapist doesn't work out and you look at other options.</p></div>
-<figure class="fig"><img src="img/disorders-s66-0.png" alt="Therapy essentials: what therapy attempts to change." loading="lazy"><figcaption>Slide 66: Therapy essentials: what therapy attempts to change.</figcaption></figure>
+<figure class="fig"><img src="img/disorders-s66-0.png" width="800" height="405" style="width:min(100%, 800px)" alt="Therapy essentials: what therapy attempts to change." loading="lazy"><figcaption>Slide 66: Therapy essentials: what therapy attempts to change.</figcaption></figure>
 </article>
 
 </div>
@@ -2283,7 +2298,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 </div>
 <p class="note">Three components of attitudes.</p>
 <div class="lec"><p><b>Actions and attitudes:</b> attitudes influence actions, <b>and actions also influence attitudes</b> — a cyclical relationship.</p></div>
-<figure class="fig"><img src="img/social-s11-0.jpg" alt="Actions and attitudes feed each other." loading="lazy"><figcaption>Slide 11: Actions and attitudes feed each other.</figcaption></figure>
+<figure class="fig"><img src="img/social-s11-0.jpg" width="755" height="823" style="width:min(100%, 403px)" alt="Actions and attitudes feed each other." loading="lazy"><figcaption>Slide 11: Actions and attitudes feed each other.</figcaption></figure>
 <h3>Self-Fulfilling Prophecies</h3>
 <div class="slide">
 <p>There is a <b>"beauty is good" stereotype</b> — we falsely assume attractive people are nicer and better.</p>
@@ -2294,7 +2309,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Works with negative stereotypes too (e.g., knowing someone has schizophrenia → you're hesitant/rude → they respond negatively → you feel reinforced).</li>
 <li>Some stereotypes may stem from evolution (esp. universal ones) and can be hard to override — awareness helps.</li>
 </ul></div>
-<figure class="fig"><img src="img/social-s12-0.jpeg" alt="Self-fulfilling prophecy: impression → behaviour → elicited behaviour that confirms the impression." loading="lazy"><figcaption>Slide 12: Self-fulfilling prophecy: impression → behaviour → elicited behaviour that confirms the impression.</figcaption></figure>
+<figure class="fig"><img src="img/social-s12-0.jpeg" width="2009" height="843" style="width:min(100%, 1048px)" alt="Self-fulfilling prophecy: impression → behaviour → elicited behaviour that confirms the impression." loading="lazy"><figcaption>Slide 12: Self-fulfilling prophecy: impression → behaviour → elicited behaviour that confirms the impression.</figcaption></figure>
 </article>
 
 <article id="soc-roles">
@@ -2349,8 +2364,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <p><b>Result:</b> the <b>$1 group</b> rated the task <b>significantly more positively</b> than the $20 and control groups.</p>
 <p class="small"><b>$20</b>: dissonance resolved by the money ("anyone would have lied for $20"). <b>$1</b>: not enough to justify lying → internalized the attitude ("maybe I actually did find it interesting"). <b>Control</b>: no lie, no dissonance → reported it was boring.</p></div>
 <div class="lec"><p>Prof's example: writing a positive Amazon review for a $5 gift card (focusing only on the positives) and then actually liking the umbrella more — why you can't fully trust paid reviews.</p></div>
-<figure class="fig"><img src="img/social-s15-0.jpeg" alt="Cognitive dissonance theory." loading="lazy"><figcaption>Slide 15: Cognitive dissonance theory.</figcaption></figure>
-<figure class="fig"><img src="img/social-s15-1.jpeg" alt="Enjoyment ratings: not asked to lie vs. paid $20 to lie vs. paid $1 to lie." loading="lazy"><figcaption>Slide 15: Enjoyment ratings: not asked to lie vs. paid $20 to lie vs. paid $1 to lie.</figcaption></figure>
+<figure class="fig"><img src="img/social-s15-0.jpeg" width="375" height="600" style="width:min(100%, 275px)" alt="Cognitive dissonance theory." loading="lazy"><figcaption>Slide 15: Cognitive dissonance theory.</figcaption></figure>
+<figure class="fig"><img src="img/social-s15-1.jpeg" width="1228" height="1027" style="width:min(100%, 526px)" alt="Enjoyment ratings: not asked to lie vs. paid $20 to lie vs. paid $1 to lie." loading="lazy"><figcaption>Slide 15: Enjoyment ratings: not asked to lie vs. paid $20 to lie vs. paid $1 to lie.</figcaption></figure>
 </article>
 
 <article id="soc-persuasion">
@@ -2391,7 +2406,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Private response</b> variation (writing answers because "you arrived late") → conformity dropped by <b>two-thirds</b>.</li>
 <li>Original participants were all male and similar age (more pressure to fit in).</li>
 </ul></div>
-<figure class="fig"><img src="img/social-s18-0.jpeg" alt="Asch’s lines: which comparison line matches the standard?" loading="lazy"><figcaption>Slide 18: Asch’s lines: which comparison line matches the standard?</figcaption></figure>
+<figure class="fig"><img src="img/social-s18-0.jpeg" width="1051" height="809" style="width:min(100%, 571px)" alt="Asch’s lines: which comparison line matches the standard?" loading="lazy"><figcaption>Slide 18: Asch’s lines: which comparison line matches the standard?</figcaption></figure>
 <h3>When is conformity most likely?</h3>
 <div class="slide">
 <p>People are most likely to conform when:</p>
@@ -2441,7 +2456,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Follow-up in the <b>2000s</b>: <b>70%</b> still obeyed up to about <b>150 V</b> (ethics limited going further) vs. Milgram's ~80% at that level.</li>
 <li>Original used male participants; similar results with <b>females</b>. In debriefing, almost all participants genuinely believed they were shocking someone. Many weren't as traumatized after learning it was a confederate, but had to live with knowing they would have done it.</li>
 </ul></div>
-<figure class="fig"><img src="img/social-s23-0.jpg" alt="Milgram’s results: the majority of participants obeyed to the end (450 volts)." loading="lazy"><figcaption>Slide 23: Milgram’s results: the majority of participants obeyed to the end (450 volts).</figcaption></figure>
+<figure class="fig"><img src="img/social-s23-0.jpg" width="1100" height="419" style="width:min(100%, 1100px)" alt="Milgram’s results: the majority of participants obeyed to the end (450 volts)." loading="lazy"><figcaption>Slide 23: Milgram’s results: the majority of participants obeyed to the end (450 volts).</figcaption></figure>
 <h3>What influences obedience?</h3>
 <div class="slide">
 <p>Milgram discovered obedience was <b>highest</b> when:</p>
@@ -2515,7 +2530,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Preventing groupthink:</b> a leader who welcomes various opinions, invites experts' critiques, and assigns people to identify possible problems even when everyone agrees. Open discussion and debate.</li>
 <li><b>Power of the individual:</b> a small minority consistently expressing views (with strong arguments) can eventually sway the majority.</li>
 </ul></div>
-<figure class="fig"><img src="img/social-s29-0.png" alt="Group polarization: discussion among like-minded people strengthens pre-existing attitudes." loading="lazy"><figcaption>Slide 29: Group polarization: discussion among like-minded people strengthens pre-existing attitudes.</figcaption></figure>
+<figure class="fig"><img src="img/social-s29-0.png" width="733" height="728" style="width:min(100%, 443px)" alt="Group polarization: discussion among like-minded people strengthens pre-existing attitudes." loading="lazy"><figcaption>Slide 29: Group polarization: discussion among like-minded people strengthens pre-existing attitudes.</figcaption></figure>
 </article>
 
 <article id="soc-bystander">
@@ -2538,8 +2553,8 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li><b>Intercom/seizure study:</b> participants in separate rooms talking over an intercom one at a time; a confederate faked an epileptic seizure. Alone (0 others) → almost <b>90%</b> went for help; 1 other → <b>60%</b>; 2 others → <b>50%</b>; 4 others → about <b>30%</b>; it flattens out.</li>
 <li><b>Three reasons</b> the presence of others reduces helping: (1) <b>diffusion of responsibility</b> (100% alone → ~a third with three); (2) people in crowds <b>follow others' example</b> (waiting for someone to act first); (3) we <b>rationalize inaction</b> ("they must know something I don't").</li>
 </ul></div>
-<figure class="fig"><img src="img/social-s31-0.jpg" alt="Bystander intervention: notice → interpret as emergency → assume responsibility → help." loading="lazy"><figcaption>Slide 31: Bystander intervention: notice → interpret as emergency → assume responsibility → help.</figcaption></figure>
-<figure class="fig"><img src="img/social-s32-0.png" alt="Bystander effect: fewer people help if others seem available." loading="lazy"><figcaption>Slide 32: Bystander effect: fewer people help if others seem available.</figcaption></figure>
+<figure class="fig"><img src="img/social-s31-0.jpg" width="1100" height="258" style="width:min(100%, 1100px)" alt="Bystander intervention: notice → interpret as emergency → assume responsibility → help." loading="lazy"><figcaption>Slide 31: Bystander intervention: notice → interpret as emergency → assume responsibility → help.</figcaption></figure>
+<figure class="fig"><img src="img/social-s32-0.png" width="730" height="766" style="width:min(100%, 419px)" alt="Bystander effect: fewer people help if others seem available." loading="lazy"><figcaption>Slide 32: Bystander effect: fewer people help if others seem available.</figcaption></figure>
 </article>
 
 <article id="soc-helping">
@@ -2580,7 +2595,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <li>Internet-formed friendships/relationships are on average slightly <b>more likely to last</b> and be rated <b>satisfying</b>; online friendships feel just as real. People still choose within a drivable radius.</li>
 <li><b>Speed dating</b> findings: people who <b>fear rejection</b> often elicit it (self-fulfilling prophecy); given <b>more options</b>, people make more <b>superficial</b> choices; <b>similarity</b> helps predict romantic interest.</li>
 </ul></div>
-<figure class="fig"><img src="img/social-s35-0.png" alt="Percentage of couples who met online, 1990–2017." loading="lazy"><figcaption>Slide 35: Percentage of couples who met online, 1990–2017.</figcaption></figure>
+<figure class="fig"><img src="img/social-s35-0.png" width="1083" height="537" style="width:min(100%, 887px)" alt="Percentage of couples who met online, 1990–2017." loading="lazy"><figcaption>Slide 35: Percentage of couples who met online, 1990–2017.</figcaption></figure>
 <h3>2. Physical Attractiveness</h3>
 <div class="slide"><p>Once proximity affords contact, the next most important thing in attraction is <b>physical appearance</b>.</p></div>
 <div class="lec"><ul>
@@ -2966,7 +2981,7 @@ function answer(l) {
 
 function go(i, focus = true) {
   st.cur = i; save(); renderQ(focus); closeRail();
-  if (sheet.getBoundingClientRect().top < 70) sheet.scrollIntoView({block: "start"});
+  if (sheet.getBoundingClientRect().top < document.querySelector(".topbar").offsetHeight) sheet.scrollIntoView({block: "start"});
 }
 function next() {
   if (view !== "q") { const b = sheet.querySelector('[data-act="cont"]'); if (b) b.click(); return; }
@@ -3002,7 +3017,7 @@ function summary(si, finished) {
     </div></div>`;
   renderRail();
   sheet.querySelector("#qsumh").focus({preventScroll: true});
-  if (sheet.getBoundingClientRect().top < 70) sheet.scrollIntoView({block: "start"});
+  if (sheet.getBoundingClientRect().top < document.querySelector(".topbar").offsetHeight) sheet.scrollIntoView({block: "start"});
   if (finished && right / set.length >= PASS) confetti();
 }
 // Passing = 70% or more of the section right; confetti only on the Finish section press
@@ -3129,39 +3144,37 @@ console.assert(Q.length === 39 && Q.every(q => q.o.length === 4 && L.includes(q.
     const m = ch.dataset.title.match(/^Chs?\. ([\d-]+) (.*)$/);
     const chip = document.createElement('i'), num = document.createElement('b');
     num.textContent = m ? m[1].replace('-', '\u2013') : '';
-    b.append(chip, num, m ? m[2] : ch.dataset.title);
+    const full = document.createElement('span'), short = document.createElement('span');
+    full.className = 'tn-full'; full.textContent = m ? m[2] : ch.dataset.title;
+    short.className = 'tn-short'; short.textContent = m ? m[2].split(' ')[0] : 'Quiz';
+    b.append(chip, num, full, short);
     b.setAttribute('aria-label', ch.dataset.title);
     b.setAttribute('aria-controls', ch.id);
-    b.addEventListener('click', () => { location.hash = ch.id; });
+    // pushState, not location.hash: the browser's own jump to #id would fight the chapter swap
+    b.addEventListener('click', () => { history.pushState(null, '', '#' + ch.id); show(ch.id); });
     tabs.appendChild(b);
   });
 
-  // Phones: the tab row scrolls sideways, so the quiz also gets its own button in the title row,
-  // and the row's right edge fades while more tabs are hidden off-screen
-  const quizJump = document.createElement('a');
-  quizJump.href = '#quiz'; quizJump.className = 'quiz-jump'; quizJump.textContent = 'Practice quiz';
-  document.querySelector('.brand').appendChild(quizJump);
-  const edge = () => tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4);
-  tabs.addEventListener('scroll', edge, {passive: true});
-  window.addEventListener('resize', edge);
 
   // Inactive chapters stay findable with Ctrl+F; a match opens its chapter.
   function activate(ch){
     chapters.forEach(c => { if (c === ch) c.removeAttribute('hidden'); else c.setAttribute('hidden', 'until-found'); });
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.target === ch.id));
-    tabs.querySelector('[aria-selected="true"]').scrollIntoView({block: 'nearest', inline: 'center'});
-    if (ch.id === 'quiz') quizJump.setAttribute('aria-current', 'page'); else quizJump.removeAttribute('aria-current');
-    edge();
   }
-  function show(id){
+  // Chapter switches jump instantly (a smooth scroll across a swap lands in the wrong place);
+  // a section link inside the open chapter keeps the browser's own smooth scroll
+  function show(id, jump){
     const el = id && document.getElementById(id);
     const ch = (el && el.closest('.chapter')) || chapters[0];
+    const swap = ch.hasAttribute('hidden');
     activate(ch);
-    if (!el || el === ch) window.scrollTo(0, 0); else el.scrollIntoView();
+    if (!el || el === ch) window.scrollTo({top: 0, behavior: 'instant'});
+    else if (swap || jump) el.scrollIntoView({behavior: 'instant'});
   }
   chapters.forEach(c => c.addEventListener('beforematch', () => activate(c)));
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
-  show(location.hash.slice(1));
+  window.addEventListener('popstate', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1), true);
 
   document.querySelector('.sections-fab').addEventListener('click', () => {
     const toc = document.querySelector('.chapter:not([hidden]) .toc');
