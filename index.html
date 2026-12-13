@@ -237,22 +237,35 @@ details.video[open] summary{margin-bottom:10px}
 }
 
 /* Mid widths: course name on its own row so all five tabs fit without sliding */
-@media (max-width:1240px){
+/* Seven tabs need the full width: the course name gets its own row, tabs share the row evenly */
+@media (max-width:1480px){
   .topbar-inner{flex-wrap:wrap}
   .brand{width:100%; min-height:44px; border-bottom:1px solid var(--line)}
   .tabs{width:100%}
+  .tabs button{flex:1 1 auto; justify-content:center}
   article,.qsheet{scroll-margin-top:116px}
 }
-/* Phones: five equal tabs, number over a one-word name, nothing off-screen */
+@media (min-width:961px) and (max-width:1220px){
+  .tabs button{padding:0 12px}
+  .tabs button:not(.tq) .tn-full{display:none}
+  .tabs button:not(.tq) .tn-short{display:block}
+}
+/* Phones: chapters in one row (number over a one-word name), the three quizzes in a second row; nothing off-screen */
 @media (max-width:960px){
-  .tabs{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); overflow:visible}
-  .tabs button{flex-direction:column; justify-content:center; gap:3px; min-height:58px; padding:6px 2px; font-size:13px; line-height:1.15}
+  .tabs{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); overflow:visible}
+  .tabs button{grid-column:span 3; flex-direction:column; justify-content:center; gap:3px; min-height:58px; padding:6px 2px; font-size:13px; line-height:1.15}
   .tabs button:first-child{border-left:0}
   .tabs button:last-child{border-right:0}
   .tabs button i{width:24px; height:4px}
   .tabs button b{font-size:16px; line-height:1}
   .tn-full{display:none}
   .tn-short{display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+  .tabs button:nth-child(4){border-right:0}
+  .tabs button:nth-child(5){border-left:0}
+  .tabs button.tq{grid-column:span 4; flex-direction:row; gap:8px; min-height:44px; border-top:1px solid var(--ink)}
+  .tabs button.tq i{width:4px; height:18px}
+  .tabs button.tq .tn-full{display:block; overflow:hidden; text-overflow:ellipsis}
+  .tabs button.tq .tn-short{display:none}
 }
 
 @media (max-width:900px){
@@ -260,7 +273,7 @@ details.video[open] summary{margin-bottom:10px}
   .ch-head{margin:0 -18px 24px}
   .topbar-inner{flex-wrap:wrap}
   .brand{width:100%; padding:12px 18px 10px; border-bottom:1px solid var(--line)}
-  article,.qsheet{scroll-margin-top:124px}
+  article,.qsheet{scroll-margin-top:168px}
   .cover{min-height:0; flex-direction:column-reverse; align-items:stretch; gap:10px; padding:14px 18px 12px}
   .ch-meta{font-size:13px}
   .ch-num{font-size:64px; align-self:flex-end}
@@ -288,7 +301,7 @@ details.video[open] summary{margin-bottom:10px}
 /* Practice quiz: same paper, rules and ink as the notes; right/wrong carry a label as well as a colour */
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 :root{--ok:light-dark(#1d7a46,#74d49d); --no:light-dark(#b42318,#ff8f85)}
-#quiz,[data-ch=quiz]{--c:#4b4f58; --c-text:light-dark(#4b4f58,#c3c7cf)}
+.quiz,[data-ch^=quiz]{--c:#4b4f58; --c-text:light-dark(#4b4f58,#c3c7cf)}
 .tabs button b:empty{display:none}
 .qrail{position:sticky; top:76px; align-self:start; max-height:calc(100vh - 96px); overflow:auto}
 .qrail-toggle{display:none}
@@ -372,7 +385,7 @@ kbd{font:700 13px var(--cabin); border:1px solid var(--line); border-bottom-widt
 .qmissed button{display:flex; gap:14px; width:100%; padding:12px 8px; border:0; background:none; color:var(--ink); font:400 17px/1.45 var(--read); text-align:left; cursor:pointer}
 .qmissed button:hover{background:color-mix(in srgb,var(--no) 8%,var(--bg))}
 .qmissed b{font-family:var(--cabin); color:var(--no); min-width:2.4em}
-body:has(#quiz:not([hidden])) .sections-fab{display:none}
+body:has(.quiz:not([hidden])) .sections-fab{display:none}
 
 @media (max-width:900px){
   .qrail{position:static; max-height:none; overflow:visible; margin:0 0 28px; border:1px solid var(--ink)}
@@ -396,7 +409,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 @media (max-width:900px){.disclaimer{padding:24px 18px 0}}
 .confetti{position:fixed; inset:0; width:100%; height:100%; z-index:60; pointer-events:none}
 @media print{
-  .topbar,.toc,.sections-fab,.skip,#quiz{display:none !important}
+  .topbar,.toc,.sections-fab,.skip,.quiz{display:none !important}
   .chapter{display:block !important; page-break-after:always}
   .content{padding-left:0}
   .cover,.tabs button,.pyramid div:first-child{print-color-adjust:exact}
@@ -2821,7 +2834,7 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 
 <!-- Practice quiz: questions and answers copied from "PSYC1000U Final Exam Practice Questions - F26" and its answer key.
      Explanations use only the notes on this page; each links to its section. -->
-<section class="chapter" id="quiz" data-title="Practice quiz">
+<section class="chapter quiz" id="quiz" data-title="Practice quiz">
   <header class="ch-head">
     <div class="cover"><p class="ch-meta"><span class="nw">Final exam practice questions · 39 questions</span><br><span class="nw">Answers from the course answer key</span></p><span class="ch-num" aria-hidden="true">39</span></div>
     <div class="ch-title">
@@ -2836,9 +2849,38 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
   <div class="qsheet" aria-live="off"></div>
   <p class="qlive sr" aria-live="assertive"></p>
 </section>
+<section class="chapter quiz" id="quiz2" data-title="Extra quiz 1">
+  <header class="ch-head">
+    <div class="cover"><p class="ch-meta"><span class="nw">Extra practice · 20 questions</span><br><span class="nw">Written from these notes, not the course answer key</span></p><span class="ch-num" aria-hidden="true">20</span></div>
+    <div class="ch-title">
+      <h1>Extra quiz 1</h1>
+      <p class="ch-sub">20 new questions in the style of the practice exam, four from each section. Every answer and explanation comes from these notes, with a link to the part it’s from. It works like the practice quiz: you’re marked straight away, your answers save in this browser, and you can retry your mistakes.</p>
+    </div>
+  </header>
+  <nav class="qrail" aria-label="Quiz sections and scores">
+    <button class="qrail-toggle" type="button" aria-expanded="false"></button>
+    <div class="qrail-body"></div>
+  </nav>
+  <div class="qsheet" aria-live="off"></div>
+  <p class="qlive sr" aria-live="assertive"></p>
+</section>
+<section class="chapter quiz" id="quiz3" data-title="Extra quiz 2">
+  <header class="ch-head">
+    <div class="cover"><p class="ch-meta"><span class="nw">Extra practice · 20 questions</span><br><span class="nw">Written from these notes, not the course answer key</span></p><span class="ch-num" aria-hidden="true">20</span></div>
+    <div class="ch-title">
+      <h1>Extra quiz 2</h1>
+      <p class="ch-sub">20 new questions in the style of the practice exam, four from each section, with different questions from Extra quiz 1. Every answer and explanation comes from these notes, with a link to the part it’s from. It works like the practice quiz: you’re marked straight away, your answers save in this browser, and you can retry your mistakes.</p>
+    </div>
+  </header>
+  <nav class="qrail" aria-label="Quiz sections and scores">
+    <button class="qrail-toggle" type="button" aria-expanded="false"></button>
+    <div class="qrail-body"></div>
+  </nav>
+  <div class="qsheet" aria-live="off"></div>
+  <p class="qlive sr" aria-live="assertive"></p>
+</section>
 <script>
-{
-const SECS = [
+const QSECS = [
   {t: "Ch. 8 Memory", ch: "memory"},
   {t: "Ch. 14 Personality", ch: "personality"},
   {t: "Ch. 15 Psychological Disorders", ch: "disorders"},
@@ -2847,7 +2889,7 @@ const SECS = [
 ];
 // s = section, q = question, o = options a–d, a = answer key, why = explanation, src = notes section,
 // off = why a specific wrong option is wrong (only where the notes define it), note = where the notes stop
-const Q = [
+const Q1 = [
 {s:0, q:"Franklin has to make an important phone call. Unfortunately, his cell phone is not charged and he has to use his landline, which does not store phone numbers. To make the call, he has to get the number from his cell phone and remember it long enough to dial on his landline. For this task, which memory system is most important?",
  o:["long-term memory","working memory","echoic memory","flashbulb memory"], a:"b", src:"mem-working",
  why:"Holding the number just long enough to dial it is working memory (also called short-term memory): the conscious, active processing of information you’re using right now. Short-term memory holds a few items briefly, and without rehearsal the info is lost.",
@@ -3009,11 +3051,189 @@ const Q = [
  off:{a:"Self-disclosure is sharing your honest self, which builds intimacy.", b:"Romantic (passionate) love is an aroused state of intense absorption in someone, usually at the start of a relationship."}}
 ];
 
-const L = "abcd", KEY = "psyc1000u-practice-quiz";
+// Extra quizzes: written from the notes on this page (not from the course answer key), in the style of the practice exam.
+// Every answer and explanation comes from the linked notes section.
+const Q2 = [
+{s:0, q:"Priya switched to a new phone that uses different gestures. For weeks, the gestures she learned on her old phone keep coming to mind instead of the new ones. Priya is experiencing:",
+ o:["retroactive interference.","proactive interference.","positive transfer.","source amnesia."], a:"b", src:"mem-interference",
+ why:"Proactive interference is forward-acting: old (prior) learning disrupts recall of new info. The lecture’s example is friends calling your new partner by your ex’s name.",
+ off:{a:"Retroactive interference is backward-acting: new learning disrupts recall of old info.", c:"Positive transfer is old learning helping you learn something new, like Spanish helping with French. Here the old learning gets in the way.", d:"Source amnesia is attributing a memory to the wrong source, like thinking a dream really happened."}},
+{s:0, q:"After a car accident injured his brain, Mr. Delgado still remembers his childhood and his career clearly, but he cannot remember the nurse he met ten minutes ago. Mr. Delgado most likely has:",
+ o:["retrograde amnesia.","anterograde amnesia.","dissociative amnesia.","infantile amnesia."], a:"b", src:"mem-amnesia",
+ why:"Anterograde amnesia is being unable to form new memories since the damage or trauma, while old memories are OK. He keeps his past but can’t hold on to someone he just met.",
+ off:{a:"Retrograde amnesia is losing old memories from before the damage, while new memories can still form. Mr. Delgado has the opposite pattern.", c:"Dissociative amnesia has a psychological cause only, with no head injury or physical brain damage. His came from a brain injury.", d:"Infantile amnesia is not remembering events from before about age 3, because the hippocampus isn’t developed enough yet."}},
+{s:0, q:"In George Sperling’s partial-report experiment, participants could recall a whole row of the flashed letters as long as the tone telling them which row to report came:",
+ o:["within about half a second.","within 3–4 seconds.","within 10–20 seconds.","after a minute of simple math."], a:"a", src:"mem-sensory",
+ why:"Iconic (visual) sensory memory lasts about 0.5 seconds. With the tone at half a second or less, participants got 100% of the row; when it was delayed by more than half a second, the sensory memory had already faded (about 33%).",
+ off:{b:"3–4 seconds is how long echoic (auditory) sensory memory lasts, not iconic.", c:"10–20 seconds is roughly when short-term memories fade without rehearsal.", d:"A minute of simple math is the distractor task that lowers the recency effect in serial position studies."}},
+{s:0, q:"A police officer asks a witness, “How fast was the robber running when he dropped the knife?” even though there was no knife. A week later, the witness clearly remembers seeing a knife. This best illustrates:",
+ o:["the misinformation effect.","the serial position effect.","encoding failure.","positive transfer."], a:"a", src:"mem-construction",
+ why:"The misinformation effect is incorporating misleading information into one’s memory of an event. Like Loftus’s “smashed into” question that led people to report broken glass that wasn’t there, a leading question planted the knife.",
+ off:{b:"The serial position effect is better recall for the first and last items in a list.", c:"Encoding failure is never getting information into long-term memory in the first place. Here a false detail was added afterwards.", d:"Positive transfer is old learning helping you learn something new."}},
+
+{s:1, q:"After being yelled at by her coach during practice, Mia comes home and snaps at her little brother for being too loud. Mia is using the defence mechanism called:",
+ o:["projection.","sublimation.","displacement.","reaction formation."], a:"c", src:"per-defence",
+ why:"Displacement is diverting emotions, usually anger, from the original source to a substitute, less threatening target. Mia can’t yell at her coach, so she takes it out on her brother, like the lecture’s example of a girl scolded by her parents taking it out on her little brother.",
+ off:{a:"Projection is attributing your own unacceptable thoughts or feelings to someone else.", b:"Sublimation is transferring unacceptable impulses into more acceptable behaviour, like taking up boxing instead of punching people.", d:"Reaction formation is behaving exactly opposite to your true feelings."}},
+{s:1, q:"According to Freud, the part of personality that is mostly conscious, operates on the reality principle, and acts as the “executive” between the demands of the id and the superego is the:",
+ o:["id.","ego.","superego.","preconscious."], a:"b", src:"per-mind",
+ why:"The ego is “the psychological” part: mostly conscious, the executive or referee that compromises between the id and the superego, operating on the reality principle.",
+ off:{a:"The id is completely unconscious and operates on the pleasure principle, demanding immediate gratification.", c:"The superego is the conscience (the morality principle): standards for judgment and for future aspirations.", d:"The preconscious is a level of the mind in the iceberg model, just under the surface. It isn’t one of the three parts of personality."}},
+{s:1, q:"Darnell is always prepared, follows a schedule, likes order, and pays attention to details. On the Big Five, Darnell would score high in:",
+ o:["openness.","agreeableness.","conscientiousness.","extraversion."], a:"c", src:"per-big5",
+ why:"High scorers in conscientiousness are diligent, disciplined, well-organized, punctual and dependable. “I’m always prepared,” “I like order,” “I follow a schedule” and “I pay attention to details” are its example items.",
+ off:{a:"Openness is being curious, imaginative and unconventional (“I have a vivid imagination”).", b:"Agreeableness is being sympathetic, trusting and cooperative (“I take time out for others”).", d:"Extraversion is being outgoing, sociable and assertive (“I’m the life of the party”)."}},
+{s:1, q:"Whenever Kayla does poorly at something, she says it was bad luck, an unfair test, or someone else’s fault, and she tends to give up easily. Kayla most likely has:",
+ o:["an internal locus of control.","an external locus of control.","unconditional positive regard.","an overly strong superego."], a:"b", src:"per-control",
+ why:"An external locus of control is the perception that chance or outside forces beyond our control determine our fate. Externals believe success and failure are due to luck, fate or powerful others, and tend to be negative and give up easily.",
+ off:{a:"An internal locus of control is the perception that we control our own fate (“I did well because I studied hard and went to class”).", c:"Unconditional positive regard is Rogers’s attitude of total acceptance toward another person.", d:"In Freud’s theory an overly strong superego strives for moral perfection and can cause excessive guilt or shame."}},
+
+{s:2, q:"For the past year, Omar has had sudden, unexpected episodes of intense dread that last a few minutes, with chest pain and trouble breathing. He now worries constantly about when the next one will hit and avoids places where they have happened. Omar’s symptoms best fit:",
+ o:["generalized anxiety disorder.","panic disorder.","a specific phobia.","post-traumatic stress disorder."], a:"b", src:"dis-anxiety",
+ why:"Panic disorder is recurrent attacks of overwhelming anxiety that occur suddenly and unexpectedly: minutes-long episodes of intense dread, possibly with chest pain, choking or difficulty breathing. Repeated unexpected attacks, plus fear of the next one and changing behaviour to avoid them, make the diagnosis likely.",
+ off:{a:"GAD is chronic anxiety about everything in general, without the sudden panic-attack component.", c:"A specific phobia is an intense, irrational fear of a specific object or situation.", d:"PTSD is lingering symptoms (haunting memories, nightmares, jumpy anxiety) after a traumatic experience."}},
+{s:2, q:"After a breakup, which of the following ways of explaining it is MOST likely to lead to depression?",
+ o:["“I feel bad now, but I’ll get over this with time.”","“It takes two. There are things I could have done differently, but so could they.”","“It was all my fault. I’ll never get over this, and I can’t do anything right.”","“I miss my partner, but I have supportive friends and I like my job.”"], a:"c", src:"dis-depcause",
+ why:"Depressed people explain bad events as stable (“I’ll never get over this”), global (“I can’t do anything right”) and internal (“It was all my fault”). Temporary, specific and external explanations go with coping well.",
+ off:{a:"This is a temporary explanation, which goes with better coping.", b:"This is an external explanation (“it takes two”), which goes with better coping.", d:"This is a specific explanation (the rest of life is still fine), which goes with better coping."}},
+{s:2, q:"Which of the following is a NEGATIVE symptom of schizophrenia?",
+ o:["hearing voices when no one is talking","believing the FBI is after you","jumbled “word salad” speech","flat, blunted emotion and an inability to feel pleasure"], a:"d", src:"dis-schizo",
+ why:"Negative symptoms are the absence of healthy behaviour: blunted or flat affect, anhedonia (inability to experience pleasure), withdrawal, impaired social skills. Positive symptoms are the presence of problem behaviour.",
+ off:{a:"Hearing voices is a hallucination, a positive symptom.", b:"Believing the FBI is after you is a (persecutory) delusion, a positive symptom.", c:"Word salad (disorganized, nonsensical speech) is listed with the positive symptoms."}},
+{s:2, q:"Unlike people with anorexia nervosa, people with bulimia nervosa:",
+ o:["usually keep a weight within or above the typical range, so the disorder is easier to hide.","do not binge eat.","never make up for a binge by vomiting, using laxatives or fasting.","are always significantly underweight."], a:"a", src:"dis-pers-eat",
+ why:"Bulimia nervosa alternates binge eating with purging or fasting, and, unlike anorexia, weight fluctuates within or above typical ranges, which makes it easier to hide.",
+ off:{b:"Binge eating is a core part of bulimia: it alternates binges with purging or fasting.", c:"Binges without purging, fasting or excessive exercise describe binge-eating disorder, not bulimia.", d:"Being significantly underweight (the slide says 15% or more) describes anorexia nervosa."}},
+
+{s:3, q:"Alina’s therapist teaches her to relax. Together they list situations from least to most frightening, from looking at a photo of a dog up to petting a real one, and Alina only moves to the next step once she can stay relaxed. This therapy is called:",
+ o:["aversion therapy.","systematic desensitization.","response prevention.","free association."], a:"b", src:"dis-sysdes",
+ why:"Systematic desensitization is a type of exposure therapy that associates a pleasant, relaxed state with gradually increasing anxiety-triggering stimuli. You build an anxiety hierarchy and must stay relaxed at each stage before moving on, because you can’t be anxious and relaxed at the same time.",
+ off:{a:"Aversion therapy pairs an unpleasant stimulus with a maladaptive behaviour (like a nausea drug with alcohol).", c:"Response prevention is for OCD: living through obsessions without performing the compulsions.", d:"Free association is a psychoanalytic technique: saying whatever comes to mind."}},
+{s:3, q:"A therapist tells a client, “It seems like you’re expressing disappointment. Is that right?” The therapist is using _____________, a key technique of _____________ therapy.",
+ o:["active listening; client-centered","free association; psychoanalytic","transference; psychoanalytic","cognitive restructuring; cognitive"], a:"a", src:"dis-insight",
+ why:"Active listening is the key technique of Rogers’s client-centered therapy: paraphrase, invite clarification, and reflect feelings. “It seems you’re expressing disappointment, is this right?” reflects feelings while leaving room to be corrected.",
+ off:{b:"In free association the client says whatever comes to mind; the therapist isn’t reflecting feelings back.", c:"Transference is the client transferring emotions from other relationships onto the therapist.", d:"Cognitive restructuring is changing destructive thoughts into positive, appropriate ones."}},
+{s:3, q:"In aversion therapy for alcohol use disorder, a nausea-producing drug is put in the client’s alcoholic drink. After treatment, the alcoholic drink alone makes the client feel sick. In this example, the alcoholic drink has become the:",
+ o:["unconditioned stimulus.","unconditioned response.","conditioned stimulus.","conditioned response."], a:"c", src:"dis-behav",
+ why:"Before treatment the drink is a neutral stimulus. After it’s paired with the nausea-producing drug, the drink becomes the conditioned stimulus (CS), and the nausea it causes is the conditioned response (CR).",
+ off:{a:"The unconditioned stimulus (UCS) is the nausea-producing drug.", b:"The unconditioned response (UCR) is the nausea caused by the drug.", d:"The conditioned response (CR) is the nausea the drink causes after treatment, not the drink itself."}},
+{s:3, q:"Lithium is a well-known example of a(n):",
+ o:["antianxiety drug.","antipsychotic drug.","mood stabilizer.","SSRI antidepressant."], a:"c", src:"dis-biomed",
+ why:"Mood stabilizers treat manic episodes and depression, especially in bipolar disorder. The lecture’s well-known example is lithium.",
+ off:{a:"Antianxiety drugs like Xanax and Ativan elevate GABA to reduce anxiety and tension.", b:"Antipsychotics treat hallucinations and other symptoms of psychosis, as in schizophrenia.", d:"SSRIs like Prozac, Zoloft and Paxil elevate serotonin to treat depression."}},
+
+{s:4, q:"In Festinger and Carlsmith’s study, students paid $1 to tell the next participant that a boring task was fun later rated the task as more enjoyable than students paid $20. This result is best explained by:",
+ o:["cognitive dissonance theory.","social facilitation.","peripheral route persuasion.","the foot-in-the-door technique."], a:"a", src:"soc-dissonance",
+ why:"Cognitive dissonance theory: when our actions and attitudes don’t match we feel tension, and we usually resolve it by changing our attitude. $20 justified the lie, but $1 didn’t, so the $1 group came to believe the task really was interesting.",
+ off:{b:"Social facilitation is improved performance on tasks in the presence of others.", c:"Peripheral route persuasion is being influenced by incidental cues, like a speaker’s attractiveness.", d:"Foot-in-the-door is starting with a small request and building to bigger ones."}},
+{s:4, q:"For a group project where everyone gets the same grade, Jordan puts in much less effort than he would if he were working alone. This is an example of:",
+ o:["social facilitation.","social loafing.","deindividuation.","group polarization."], a:"b", src:"soc-presence",
+ why:"Social loafing is the tendency of an individual in a group to exert less effort toward a common goal than when tested individually. It’s highest when everyone gets the same grade, because people feel less accountable.",
+ off:{a:"Social facilitation is improved performance on tasks in the presence of others.", c:"Deindividuation is the loss of self-awareness and self-restraint in groups that foster arousal and anonymity, like a mob.", d:"Group polarization is a like-minded group’s attitudes getting stronger through discussion."}},
+{s:4, q:"Irving Janis studied President Kennedy’s advisors and their 1961 decision to invade Cuba (the Bay of Pigs fiasco). He concluded that the group’s desire for harmony overrode a realistic look at the alternatives. Janis called this:",
+ o:["group polarization.","groupthink.","the bystander effect.","informational social influence."], a:"b", src:"soc-group",
+ why:"Groupthink is a mode of thinking that occurs when the desire for harmony in a decision-making group overrides the realistic appraisal of alternatives. Janis coined it after investigating the Bay of Pigs decision.",
+ off:{a:"Group polarization is when a like-minded group’s prevailing attitudes get stronger through discussion.", c:"The bystander effect is being less likely to help when other bystanders are present.", d:"Informational social influence is accepting others’ opinions about reality because the group may have valuable info."}},
+{s:4, q:"When her neighbour lost his job, Tara said he “must have done something to deserve it.” Tara’s belief best reflects:",
+ o:["the just-world phenomenon.","ingroup bias.","the other-race effect.","scapegoat theory."], a:"a", src:"soc-prejudice",
+ why:"The just-world phenomenon is the tendency to believe the world is just, so people get what they deserve and deserve what they get. It leads to assuming that those who suffer must be bad, and it feeds victim blaming.",
+ off:{b:"Ingroup bias is the tendency to favour our own group.", c:"The other-race effect is recalling faces of one’s own race more accurately than faces of other races.", d:"Scapegoat theory is that prejudice offers an outlet for anger by providing someone to blame. Tara isn’t venting anger; she believes he deserved it."}}
+];
+
+const Q3 = [
+{s:0, q:"Right after hearing a list of 30 words, Jamal is asked to write down as many as he can in any order. He remembers the last few words best. This is called the:",
+ o:["primacy effect.","recency effect.","misinformation effect.","tip-of-the-tongue phenomenon."], a:"b", src:"mem-serial",
+ why:"In immediate recall, memory is best for the last items in a list: the recency effect, because they’re still in working memory. It’s part of the serial position effect.",
+ off:{a:"The primacy effect is better recall of the first items. It’s strongest after a delay, because you had the most chance to rehearse them.", c:"The misinformation effect is incorporating misleading info into your memory of an event.", d:"Tip-of-the-tongue is a retrieval failure: a stored memory that’s momentarily inaccessible."}},
+{s:0, q:"To study for her test, Lena rewrites each term in her own words and links it to examples from her own life, instead of just looking at how the terms are spelled. Lena is using _____________, which should lead to _____________ recall.",
+ o:["shallow processing; better","deep processing; better","automatic processing; worse","deep processing; worse"], a:"b", src:"mem-effortful",
+ why:"Deep processing is encoding semantically (based on meaning), and the deeper the processing, the better the recall. Making material personally meaningful also helps. Shallow processing is encoding based on structure or appearance, like spelling.",
+ off:{a:"Shallow processing is encoding based on structure or appearance (“Is the word in capital letters?”), and it gives worse recall.", c:"Automatic processing is info slipping into long-term memory without conscious effort. Lena is working at it on purpose.", d:"Deep processing leads to better recall, not worse."}},
+{s:0, q:"Neisser and Harsch asked people what they were doing when they heard about the Challenger explosion, then asked them again 2½ years later. Their findings showed that flashbulb memories:",
+ o:["are almost always accurate because they are so vivid.","are often inaccurate, even though people are very confident in them.","disappear completely within a few weeks.","form only for events in early childhood."], a:"b", src:"mem-flashbulb",
+ why:"The two reports matched poorly (a mean similarity of only 2.95 out of 7). Flashbulb memories are often inaccurate, which is a problem because their vividness makes us overly confident in them.",
+ off:{a:"Vividness makes them feel accurate, but the study found they often aren’t.", c:"They didn’t disappear: people still had vivid memories 2½ years later. They just didn’t match the original report.", d:"Flashbulb memories are tied to surprising or strongly emotional events, like 9/11 or the Challenger explosion."}},
+{s:0, q:"Years after she learned, Sophie can still ride a bike without thinking about it. This skill is stored as a(n):",
+ o:["episodic memory.","semantic memory.","implicit (procedural) memory.","iconic memory."], a:"c", src:"mem-ltm",
+ why:"Implicit (nondeclarative) memories come from automatic processing and include procedural memories for automatic skills. Riding a bike is the lecture’s own example: “you never forget how to ride a bike.”",
+ off:{a:"Episodic memories are explicit memories of events you personally experienced.", b:"Semantic memories are explicit memories of facts and general knowledge.", d:"Iconic memory is visual sensory memory that lasts about half a second."}},
+
+{s:1, q:"Andre often feels tempted to cheat on his partner, but he can’t admit it to himself. Instead, he keeps accusing his partner of wanting to cheat. Andre is using:",
+ o:["displacement.","projection.","rationalization.","regression."], a:"b", src:"per-defence",
+ why:"Projection is attributing our own unacceptable thoughts, feelings or motives to another person. Andre puts his own urge onto his partner, like Sally, who has a crush on her sister’s boyfriend but believes he has a crush on her.",
+ off:{a:"Displacement is redirecting emotions like anger to a safer target (boss → co-worker).", c:"Rationalization is making false but plausible excuses to justify unacceptable behaviour.", d:"Regression is reverting to immature patterns of behaviour, like an adult’s temper tantrum."}},
+{s:1, q:"According to Carl Rogers, people can only reach self-actualization in a growth-promoting climate that offers three conditions:",
+ o:["genuineness, acceptance, and empathy.","the id, the ego, and the superego.","attention, appraisal, and action.","equity, self-disclosure, and positive support."], a:"a", src:"per-human",
+ why:"Rogers said self-actualization needs a growth-promoting climate with genuineness (no facade), acceptance (including unconditional positive regard) and empathy (tuning into others’ feelings).",
+ off:{b:"The id, ego and superego are Freud’s three parts of personality.", c:"Attention and appraisal are steps in the bystander intervention decision process.", d:"Equity, self-disclosure and positive support are the three keys to lasting love."}},
+{s:1, q:"Which neo-Freudian proposed the collective unconscious, a shared reservoir of images (archetypes) from our species’ past that explains why many cultures share myths and images?",
+ o:["Alfred Adler","Karen Horney","Carl Jung","Abraham Maslow"], a:"c", src:"per-neo",
+ why:"Carl Jung believed in the collective unconscious: a common reservoir of images (archetypes), like the mother as a symbol of nurturance or the wise old man.",
+ off:{a:"Adler focused on the inferiority complex and striving for superiority and power.", b:"Horney focused on basic anxiety and proposed womb envy.", d:"Maslow was a humanistic psychologist (the hierarchy of needs), not a neo-Freudian."}},
+{s:1, q:"Followed from adolescence into adulthood, most people become more conscientious and agreeable and less neurotic. Big Five researchers call this:",
+ o:["the maturity principle.","reciprocal determinism.","the self-serving bias.","learned helplessness."], a:"a", src:"per-big5research",
+ why:"Big Five traits are generally stable, but most people show a maturity principle: from adolescence on we become more conscientious and agreeable, and less neurotic.",
+ off:{b:"Reciprocal determinism is the interaction and mutual influence of behaviour, internal personal factors and the environment.", c:"The self-serving bias is our readiness to perceive ourselves favourably.", d:"Learned helplessness is giving up after being unable to avoid repeated bad events."}},
+
+{s:2, q:"After several panic attacks at the mall, Lucia now avoids malls, buses and other public places where escape might be difficult, and she rarely leaves her house. Lucia’s symptoms best fit:",
+ o:["social anxiety disorder.","agoraphobia.","generalized anxiety disorder.","obsessive-compulsive disorder."], a:"b", src:"dis-anxiety",
+ why:"Agoraphobia is fear or avoidance of public situations where escape might be difficult. It’s typically linked to panic disorder and can escalate to not leaving the house at all.",
+ off:{a:"Social anxiety disorder is extreme anxiety in social settings where others might judge you, like parties or class presentations.", c:"GAD is chronic anxiety not tied to a specific threat.", d:"OCD is intrusive obsessions and repetitive compulsions performed to control them."}},
+{s:2, q:"Marcus goes through short periods of euphoria, racing ideas and hyperactivity, followed by longer periods of feeling tired, gloomy, withdrawn and unable to make decisions. Marcus’s symptoms best fit:",
+ o:["major depressive disorder.","persistent depressive disorder.","bipolar disorder.","generalized anxiety disorder."], a:"c", src:"dis-bipolar",
+ why:"Bipolar disorder (formerly manic-depressive disorder) is an alternation between mania (euphoria, multiple ideas, hyperactivity) and depression (slowness, tiredness, gloom, inability to make decisions). The depression usually lasts longer than the mania.",
+ off:{a:"Major depressive disorder is long-lasting depressed mood, without the manic episodes.", b:"Persistent depressive disorder is milder depressive symptoms lasting 2 years or more, without mania.", d:"GAD is chronic anxiety not tied to a specific threat."}},
+{s:2, q:"“Schizophrenia” literally means “split mind.” The split refers to:",
+ o:["having two or more separate personalities.","a split from reality and rationality.","a split between the left and right sides of the brain.","switching between mania and depression."], a:"b", src:"dis-schizo",
+ why:"Schizophrenia is the primary example of psychosis: a mental split from reality and rationality, a general loss of contact with reality. It is NOT multiple personalities.",
+ off:{a:"Two or more distinct personalities is dissociative identity disorder (once called split or multiple personality).", c:"The split is from reality, not between the brain’s hemispheres.", d:"Switching between mania and depression is bipolar disorder."}},
+{s:2, q:"Nadia is socially inhibited, feels inadequate, and is so sensitive to criticism and afraid of rejection that she withdraws from others. Which personality disorder best fits Nadia?",
+ o:["antisocial personality disorder","narcissistic personality disorder","avoidant personality disorder","histrionic personality disorder"], a:"c", src:"dis-pers-eat",
+ why:"Avoidant personality disorder (Cluster C, anxious or fearful) involves social inhibition, feeling inadequate and sensitivity to criticism: a fearful sensitivity to rejection that leads to withdrawal.",
+ off:{a:"Antisocial personality disorder is indifference to (and willingness to violate) others’ rights, with a lack of conscience.", b:"Narcissistic personality disorder is grandiosity, admiration-seeking and deficient empathy.", d:"Histrionic personality disorder is extreme emotional expression and a need for attention."}},
+
+{s:3, q:"During psychoanalysis, Ellen starts treating her therapist with the same anger she has always felt toward her father. A psychoanalyst would call this:",
+ o:["resistance.","transference.","free association.","active listening."], a:"b", src:"dis-insight",
+ why:"Transference is when the patient transfers emotions from other relationships (like love or hatred for a parent) onto the therapist.",
+ off:{a:"Resistance is the client’s mental blocks during free association: pausing, going blank, changing the subject.", c:"Free association is saying whatever comes to mind.", d:"Active listening is a technique of Rogers’s client-centered therapy, not psychoanalysis."}},
+{s:3, q:"Ravi wanted 100% on his quiz but got 95%, and he tells himself, “I failed.” A cognitive-behaviour therapist would point out that this is an example of:",
+ o:["overgeneralization.","magnification.","all-or-nothing thinking.","rumination."], a:"c", src:"dis-cbt",
+ why:"All-or-nothing thinking (dichotomous reasoning) is black-and-white thinking. The lecture’s example is the same: wanted an A+, got an A → “I failed.”",
+ off:{a:"Overgeneralization is treating one bad event as proof everything is awful (“I didn’t get this job, so I’ll never get a job”).", b:"Magnification is exaggerating negative events and downplaying positive ones.", d:"Rumination is getting stuck in a cycle of focusing on a problem, which raises the risk of depression."}},
+{s:3, q:"On a hospital ward, patients earn stickers for making their beds and going to group sessions. Later they trade the stickers for privileges. This behaviour therapy technique is called:",
+ o:["aversion therapy.","a token economy.","systematic desensitization.","participant modeling."], a:"b", src:"dis-behav",
+ why:"A token economy uses operant conditioning: tokens are symbolic rewards (coins, stars, stickers) that immediately reinforce desired behaviour and are exchanged later for real rewards.",
+ off:{a:"Aversion therapy pairs an unpleasant stimulus with a maladaptive behaviour (classical conditioning).", c:"Systematic desensitization pairs relaxation with gradually increasing anxiety-triggering stimuli.", d:"Participant modeling combines watching a live model with direct, gradual practice."}},
+{s:3, q:"Outcome research combining data from 475 studies found that the average psychotherapy client was better off than about _____ of untreated people.",
+ o:["20%","50%","80%","100%"], a:"c", src:"dis-works",
+ why:"In the 475-study outcome research, the average psychotherapy client was better off than 80% of untreated people. The average untreated person still did better than some clients, but the consensus is that psychotherapy is effective overall.",
+ off:{d:"Not 100%: the average untreated person still outperforms some therapy clients."}},
+
+{s:4, q:"In Asch’s line-judgment study, conformity dropped sharply (to about 5%) when:",
+ o:["the group grew to more than four confederates.","one other person in the group gave the correct answer.","the participant admired the group’s status.","the participant knew the others were watching."], a:"b", src:"soc-conformity",
+ why:"With just one partner giving the correct answer, yielding dropped to 5%. A group’s power comes largely from its unanimity, so even one dissenter reduces conformity.",
+ off:{a:"Conformity levels off after about 3–4 people; adding more doesn’t make it drop.", c:"Admiring the group’s status and attractiveness makes conformity more likely.", d:"Knowing you’re being observed by the group makes conformity more likely."}},
+{s:4, q:"During a riot, people in masks smash windows and loot stores. Afterwards, several say, “That isn’t like me.” This loss of self-awareness and self-restraint in an aroused, anonymous group is called:",
+ o:["social facilitation.","deindividuation.","groupthink.","informational social influence."], a:"b", src:"soc-presence",
+ why:"Deindividuation is the loss of self-awareness and self-restraint in group situations that foster arousal and anonymity, like mob behaviour. People caught on CCTV in the 2011 London riots said “that isn’t like me.”",
+ off:{a:"Social facilitation is improved performance on easy tasks in the presence of others.", c:"Groupthink is when the desire for harmony in a decision-making group overrides a realistic look at the alternatives.", d:"Informational social influence is accepting others’ opinions about reality."}},
+{s:4, q:"In the bystander intervention decision process (notice the incident → interpret it as an emergency → assume responsibility → attempt to help), the presence of other people has its BIGGEST impact on which step?",
+ o:["noticing the incident","interpreting it as an emergency","assuming responsibility","attempting to help"], a:"c", src:"soc-bystander",
+ why:"Others can influence us at any step, but the biggest impact is at the social role step: we assume less responsibility when others are present (diffusion of responsibility).",
+ off:{b:"Others do affect this step (if no one leaves when the fire alarm goes off, it must not be an emergency), but the biggest impact is on taking responsibility."}},
+{s:4, q:"Michael, who is White, finds it much easier to recognize and remember the faces of White people than the faces of Black people. This is known as:",
+ o:["scapegoat theory.","the other-race effect.","ingroup bias.","the just-world phenomenon."], a:"b", src:"soc-prejudice",
+ why:"The other-race effect (also called the cross-race effect or own-race bias) is the tendency to recall faces of one’s own race more accurately than faces of other races. It emerges in infancy, between 3 and 9 months.",
+ off:{a:"Scapegoat theory is that prejudice offers an outlet for anger by providing someone to blame.", c:"Ingroup bias is favouring our own group. Michael isn’t treating anyone better; he just recognizes some faces less accurately.", d:"The just-world phenomenon is believing people get what they deserve."}}
+];
+
+// One engine, three quizzes: each has its own root section, questions and saved-progress key.
+function makeQuiz(root, SECS, Q, KEY, official) {
+SECS = SECS.map(s => ({...s}));
+const L = "abcd", P = root.id + "-";
 Q.forEach((q, i) => { q.id = "q" + (i + 1); });
 SECS.forEach((s, si) => { s.idx = Q.map((q, i) => i).filter(i => Q[i].s === si); });
 
-const root = document.getElementById("quiz");
 const body = root.querySelector(".qrail-body"), toggle = root.querySelector(".qrail-toggle");
 const sheet = root.querySelector(".qsheet"), live = root.querySelector(".qlive");
 let st = {answers: {}, cur: 0, queue: null}, view = "q";
@@ -3097,10 +3317,10 @@ function renderQ(focus) {
   sheet.dataset.ch = s.ch;
   sheet.innerHTML = `
     ${st.queue ? `<p class="qmode">Retrying mistakes · ${st.queue.indexOf(i) + 1} of ${st.queue.length}<button type="button" class="qlink" data-act="stopq">Stop retrying</button></p>` : ""}
-    <p class="qwhere">${esc(s.t)} · <b>Question ${s.idx.indexOf(i) + 1} of ${s.idx.length}</b> <span>(no. ${i + 1} on the practice sheet)</span></p>
+    <p class="qwhere">${esc(s.t)} · <b>Question ${s.idx.indexOf(i) + 1} of ${s.idx.length}</b>${official ? ` <span>(no. ${i + 1} on the practice sheet)</span>` : ""}</p>
     <div class="qdots" role="group" aria-label="Questions in ${esc(s.t)}">${dots}</div>
-    <h2 class="qtext" id="qtext" tabindex="-1">${blanks(q.q)}</h2>
-    <ol class="qopts" aria-labelledby="qtext">${opts}</ol>
+    <h2 class="qtext" id="${P}qtext" tabindex="-1">${blanks(q.q)}</h2>
+    <ol class="qopts" aria-labelledby="${P}qtext">${opts}</ol>
     <div class="qfb-wrap">${picked ? feedbackHTML(q, picked) : ""}</div>
     <div class="qnav">
       <button type="button" class="qbtn" data-act="prev"${prevIndex() === null ? " disabled" : ""}>Back</button>
@@ -3108,7 +3328,7 @@ function renderQ(focus) {
       <span class="qhint"><kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>Enter</kbd> next · <kbd>←</kbd> back</span>
     </div>`;
   renderRail();
-  if (focus) sheet.querySelector("#qtext").focus({preventScroll: true});
+  if (focus) sheet.querySelector(".qtext").focus({preventScroll: true});
 }
 
 function answer(l) {
@@ -3151,8 +3371,8 @@ function summary(si, finished) {
   const firstOpen = ORDER().find(i => !res(i)) ?? -1;
   sheet.dataset.ch = si === null ? "quiz" : SECS[si].ch;
   sheet.innerHTML = `<div class="qsum">
-    <p class="qwhere">${si === null ? "Practice quiz" : "Section done"}</p>
-    <h2 tabindex="-1" id="qsumh">${esc(title)}</h2>
+    <p class="qwhere">${si === null ? esc(root.dataset.title) : "Section done"}</p>
+    <h2 tabindex="-1" id="${P}qsumh">${esc(title)}</h2>
     <p class="qscore"><b>${right}/${set.length}</b> right${done < set.length ? ` · ${set.length - done} skipped` : ""}. ${msg}</p>
     ${missed.length ? `<p class="qmissed-head">Missed</p><ul class="qmissed">${missed.map(i => `<li><button type="button" data-go="${i}"><b>Q${SECS[Q[i].s].idx.indexOf(i) + 1}</b><span>${esc(Q[i].q.length > 120 ? Q[i].q.slice(0, 118) + "…" : Q[i].q)}</span></button></li>`).join("")}</ul>` : ""}
     <div class="qnav">
@@ -3162,7 +3382,7 @@ function summary(si, finished) {
       ${si !== null ? `<button type="button" class="qbtn quiet" data-act="redo" data-sec="${si}">Redo whole section</button>` : ""}
     </div></div>`;
   renderRail();
-  sheet.querySelector("#qsumh").focus({preventScroll: true});
+  sheet.querySelector(".qsum h2").focus({preventScroll: true});
   if (sheet.getBoundingClientRect().top < document.querySelector(".topbar").offsetHeight) sheet.scrollIntoView({block: "start"});
   if (finished && right / set.length >= PASS) confetti();
 }
@@ -3210,7 +3430,7 @@ root.addEventListener("click", e => {
   if (act === "retry") return startQueue(Q.map((q, i) => i).filter(i => res(i) === "no"));
   if (act === "retrylist") return startQueue(t.dataset.list.split(",").map(Number));
   if (act === "redo") { const si = +t.dataset.sec; st.queue = null; BASE[si].forEach(i => delete st.answers[Q[i].id]); reshuffle(si); return go(SECS[si].idx[0]); }
-  if (act === "reset") { if (confirm("Reset all progress? Your answers to all 39 questions will be cleared.")) { st = {answers: {}, cur: 0, queue: null, order: [], perm: {}}; SECS.forEach((s, si) => reshuffle(si)); go(SECS[0].idx[0]); } return; }
+  if (act === "reset") { if (confirm(`Reset all progress? Your answers to all ${Q.length} questions in ${root.dataset.title} will be cleared.`)) { st = {answers: {}, cur: 0, queue: null, order: [], perm: {}}; SECS.forEach((s, si) => reshuffle(si)); go(SECS[0].idx[0]); } return; }
   if (t.dataset.go !== undefined) { const i = +t.dataset.go; if (st.queue && !st.queue.includes(i)) st.queue = null; return go(i); }
   if (t.dataset.sec !== undefined) {
     const s = SECS[+t.dataset.sec], first = s.idx.find(i => !res(i));
@@ -3232,12 +3452,16 @@ document.addEventListener("keydown", e => {
 renderQ(false);
 
 // self-check: every answer key letter matches one of the four options
-console.assert(Q.length === 39 && Q.every(q => q.o.length === 4 && L.includes(q.a) && document.getElementById(q.src)), "quiz data");
+console.assert(Q.every(q => q.o.length === 4 && L.includes(q.a) && document.getElementById(q.src)), "quiz data: " + root.id);
 }
+makeQuiz(document.getElementById("quiz"), QSECS, Q1, "psyc1000u-practice-quiz", true);
+makeQuiz(document.getElementById("quiz2"), QSECS, Q2, "psyc1000u-extra-quiz-1", false);
+makeQuiz(document.getElementById("quiz3"), QSECS, Q3, "psyc1000u-extra-quiz-2", false);
+console.assert(Q1.length === 39 && Q2.length === 20 && Q3.length === 20, "quiz sizes");
 </script>
 
 </main>
-<footer class="disclaimer"><p><b>Unofficial study notes.</b> Made by a student for personal study. Not affiliated with, endorsed by or reviewed by the course, its instructor, its TAs or the university. The notes and explanations may contain mistakes, so check everything against your textbook and lecture materials. Quiz answers follow the course answer key. Slide images and practice questions belong to their owners and are included only for private, non-commercial study.</p></footer>
+<footer class="disclaimer"><p><b>Unofficial study notes.</b> Made by a student for personal study. Not affiliated with, endorsed by or reviewed by the course, its instructor, its TAs or the university. The notes and explanations may contain mistakes, so check everything against your textbook and lecture materials. The practice quiz follows the course answer key; the two extra quizzes were written from these notes. Slide images and practice questions belong to their owners and are included only for private, non-commercial study.</p></footer>
 <button class="sections-fab" type="button">Sections</button>
 <script>
 {
@@ -3286,6 +3510,7 @@ console.assert(Q.length === 39 && Q.every(q => q.o.length === 4 && L.includes(q.
     const b = document.createElement('button');
     b.type = 'button'; b.role = 'tab'; b.id = 'tab-' + ch.id;
     b.dataset.target = ch.id; b.dataset.ch = ch.id;
+    if (ch.classList.contains('quiz')) b.classList.add('tq');
     // Spine: ink chip, chapter number, short name (from data-title, e.g. "Ch. 8 Memory")
     const m = ch.dataset.title.match(/^Chs?\. ([\d-]+) (.*)$/);
     const chip = document.createElement('i'), num = document.createElement('b');
