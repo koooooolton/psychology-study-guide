@@ -129,6 +129,7 @@ main{padding:0 0 120px}
 .key i{display:inline-block; width:26px; height:16px; border:1px solid var(--line)}
 .key .k-lec{background:var(--tint); border-color:transparent}
 .key .k-tip{border:0; border-top:3px solid var(--c)}
+.key .k-book{border:0; border-top:1px solid var(--ink)}
 .tips-index{margin:18px 0 0; max-width:80ch}
 .tips-index b{font:700 16px var(--cabin); display:flex; align-items:center; gap:8px}
 .tips-index b::before,.toc a.has-tip::after{content:""; flex:none; width:10px; height:10px; background:var(--c)}
@@ -164,12 +165,16 @@ li > ul, li > ol{margin:4px 0}
 .content p,.content li{max-width:68ch}
 
 /* Where a note came from: margin label on wide screens, above the note otherwise */
-.slide,.lec,.tip,.activity{position:relative; margin:0 0 24px}
-.slide::before,.lec::before,.tip::before,.activity::before{display:block; font:600 14px/1.4 var(--cabin); letter-spacing:.04em; margin-bottom:6px}
+.slide,.lec,.tip,.activity,.book{position:relative; margin:0 0 24px}
+.slide::before,.lec::before,.tip::before,.activity::before,.book::before{display:block; font:600 14px/1.4 var(--cabin); letter-spacing:.04em; margin-bottom:6px}
 .slide::before{content:"Slide"; color:var(--muted)}
 .lec::before{content:"In class"; color:var(--c-text)}
 .tip::before{content:"Exam tip"; color:var(--c-text)}
 .activity::before{content:"Try it"; color:var(--muted)}
+.book::before{content:"Textbook"; color:var(--ink)}
+.book{border-top:1px solid var(--ink); padding:10px 0 2px}
+.book h4{margin:20px 0 8px}
+.book > :last-child{margin-bottom:0}
 .lec{background:var(--tint); padding:14px 20px 4px}
 /* exam tip marker: a filled square of the chapter ink, drawn as a background so the note itself stays plain flow */
 .tip{border-top:3px solid var(--c); padding:10px 0 2px 24px; background:linear-gradient(var(--c),var(--c)) 0 17px/10px 10px no-repeat}
@@ -218,10 +223,10 @@ details.video[open] summary{margin-bottom:10px}
 
 @media (min-width:1180px){
   :root{--gutter:6.5rem}
-  .slide::before,.lec::before,.tip::before,.activity::before{position:absolute; left:calc(-1 * var(--gutter)); width:calc(var(--gutter) - 22px); text-align:right; margin:0}
+  .slide::before,.lec::before,.tip::before,.activity::before,.book::before{position:absolute; left:calc(-1 * var(--gutter)); width:calc(var(--gutter) - 22px); text-align:right; margin:0}
   .slide::before{top:1px}
   .lec::before{top:14px}
-  .tip::before,.activity::before{top:10px}
+  .tip::before,.activity::before,.book::before{top:10px}
   article h2{position:relative}
   article h2::before{position:absolute; right:calc(100% + 22px); top:.12em; margin:0; font-size:20px}
   .ch-title{display:grid; grid-template-columns:minmax(0,72ch) minmax(0,1fr); column-gap:56px; align-items:start}
@@ -2001,6 +2006,55 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <p><span class="term">Bulimia nervosa</span> – alternates <b>binge eating</b> (usually high-calorie foods) with <b>purging</b> (vomiting or laxative use) or <b>fasting</b>. Marked by weight fluctuations <b>within or above normal ranges</b>, making it easier to hide.</p>
 <p><span class="term">Binge-eating disorder</span> – significant binge-eating episodes, followed by distress, disgust, or guilt, but <b>without the compensatory purging or fasting</b> that marks bulimia nervosa.</p>
 </div>
+
+<h3>From the textbook: Personality disorders (14th ed. pp. 590–592)</h3>
+<div class="book">
+<p><span class="term">Personality disorders</span> – inflexible and enduring behaviour patterns that interfere with social functioning. The <b>DSM-5-TR lists 10</b>, which tend to form <b>three clusters</b>:</p>
+<table class="defs">
+<tr><td><span class="term">Cluster A</span><br>eccentric or odd</td><td><b>Paranoid</b>: suspiciousness; distrust of others.<br><b>Schizoid</b>: social detachment; limited emotional expression.<br><b>Schizotypal</b>: intense social discomfort; distorted cognitions or perceptions; eccentric behaviour ("magical thinking").</td></tr>
+<tr><td><span class="term">Cluster B</span><br>dramatic, emotional or erratic</td><td><b>Borderline</b>: impulsivity; unstable relationships and self-image (attention-getting).<br><b>Narcissistic</b>: grandiosity; admiration-seeking; deficient empathy (self-focused, self-inflating).<br><b>Histrionic</b>: extreme emotional expression; a need for attention.<br><b>Antisocial</b>: indifference to (and willingness to violate) others' rights; impulsiveness; criminal behaviour.</td></tr>
+<tr><td><span class="term">Cluster C</span><br>anxious or fearful</td><td><b>Avoidant</b>: social inhibition; feeling inadequate; sensitivity to criticism (fearful sensitivity to rejection → withdrawn).<br><b>Dependent</b>: submissive behaviour; emotional neediness (clinging).<br><b>Obsessive-compulsive</b>: fixation on orderliness; need for perfection and control.</td></tr>
+</table>
+<h4>Antisocial personality disorder</h4>
+<ul>
+<li>Usually <b>male</b>. Symptoms can show <b>by age 8</b>; lack of conscience is plain <b>before age 15</b> (lying, stealing, fighting, unrestrained sexual behaviour).</li>
+<li>Not all children with these traits become antisocial adults, and for many males antisocial behaviour subsides after adolescence. Of those who do develop the disorder (<b>about half</b>), most act in violent or criminal ways, can't keep a job, and behave irresponsibly toward family.</li>
+<li><b>"Antisocial" means socially harmful and remorseless, not merely unsociable.</b></li>
+<li><b>Criminality is not essential</b> to it, and many criminals don't have it (they show concern for friends and family). People with the disorder (sometimes called <b>sociopaths or psychopaths</b>) are more socially deficient and often show <b>less emotional intelligence</b>.</li>
+<li>They behave impulsively, then <b>feel and fear little</b>; this can end in homicide. Examples: Tommy Lynn Sells (killed at least 17 people; "I am hatred"); Bruce McArthur (convicted in 2019 of killing 8 people; extreme lack of remorse).</li>
+</ul>
+<h4>Understanding antisocial personality disorder: biological and psychological strands</h4>
+<ul>
+<li><b>Genes:</b> twin and adoption studies show biological relatives are at increased risk. No single gene codes for crime, but genes that predispose <b>lower mental ability and self-control</b> predict higher crime risk. The same genes also raise the risk of <b>substance use disorders</b>.</li>
+<li><b>Low arousal to threat:</b> awaiting shocks or loud noises, they show little autonomic nervous system arousal. Their <b>stress hormone levels were lower as teens, before any crime</b> (Fig. 52.1: 13-year-old Swedish boys later convicted at 18–26 had low adrenaline in both stressful and non-stressful situations). Children slow to develop conditioned fears at age 3 were more likely to commit crime later. Preschool boys who later became aggressive/antisocial were impulsive, uninhibited, unconcerned with social rewards, and low in anxiety.</li>
+<li>Fearlessness and dominance can be <b>adaptive</b> if channelled well (athletics, adventure, heroism; 42 U.S. presidents scored higher than usual on them; Patient S. M., with amygdala damage, was fearless and impulsive but also heroic). Without a sense of social responsibility, the same disposition may produce a cool con artist or killer.</li>
+<li><b>Brain:</b> a <b>smaller amygdala</b> and a smaller, thinner cortex. <b>Less active frontal lobes</b> (PET scans of 41 murderers, especially impulsive ones; Raine). Violent repeat offenders had <b>11% less frontal lobe tissue</b> → deficits in planning, organization and inhibition. Their brains also respond less to others' distress.</li>
+<li><b>Genes × environment:</b> genetic risk combines with childhood abuse, family instability or poverty. In ~400 Danish men, the <b>biosocial group</b> (biological <i>and</i> social risk factors) had <b>double the risk</b> of committing a crime. In a study of 1037 children followed for 25 years, <b>childhood maltreatment + a gene altering neurotransmitter balance</b> together predicted antisocial problems; neither "bad" genes nor a "bad" environment alone did. Nature and nurture interact (the biopsychosocial perspective).</li>
+<li>Shown emotionally evocative photos, they have blunted heart-rate and perspiration responses and less activity in emotion areas, plus a <b>larger, hyperreactive dopamine reward system</b> (impulsive drive toward rewards despite consequences). "Everything psychological is also biological."</li>
+</ul>
+</div>
+
+<h3>From the textbook: Eating disorders (14th ed. pp. 592–594)</h3>
+<div class="book">
+<p>Our bodies are naturally disposed to keep a steady weight, but sometimes psychological influences overwhelm biological wisdom. Three eating disorders:</p>
+<table class="defs">
+<tr><td><span class="term">Anorexia nervosa</span></td><td>Most often adolescent girls (but also some women, men and boys) <b>starve themselves</b>. Often begins as an attempt to lose weight, then the dieting becomes a habit. Whatever their actual weight, they <b>feel fat, fear being fat</b>, and focus obsessively on losing weight, sometimes exercising excessively.</td></tr>
+<tr><td><span class="term">Bulimia nervosa</span></td><td>Repeated <b>binge eating</b> alternates with <b>compensating</b> (vomiting, laxatives, fasting or excessive exercise). Unlike anorexia, weight fluctuates <b>within or above typical ranges</b>, so it's easier to hide.</td></tr>
+<tr><td><span class="term">Binge-eating disorder</span></td><td>The <b>world's most common eating disorder</b>. Preoccupied with food, significant binges followed by remorse, but <b>no purging, fasting or excessive exercise</b>.</td></tr>
+</table>
+<ul>
+<li>Lifetime U.S. rates: about <b>2.6 million (0.8%)</b> anorexia, 2.6 million bulimia, 2.7 million binge-eating disorder. All three can be <b>deadly</b>: shorter life expectancy and greater risk of suicide and non-suicidal self-injury.</li>
+</ul>
+<h4>Understanding eating disorders</h4>
+<ul>
+<li><b>Not</b> a telltale sign of childhood sexual abuse. Family environment may matter in other ways: families of people with anorexia tend to be <b>competitive, high-achieving and protective</b>.</li>
+<li>Share features with <b>anxiety disorders</b>: low body satisfaction, <b>perfectionist standards</b>, rumination about falling short and how others see them. Some of these factors also predict teen boys' pursuit of unrealistic muscularity.</li>
+<li><b>Heredity:</b> identical twins share these disorders more often than fraternal twins; <b>50–60% heritability for anorexia</b>. The largest gene study compared ~17,000 people with anorexia to 56,000 without.</li>
+<li><b>Culture and gender:</b> ideal shapes vary across culture and time. Hungry people find larger bodies more attractive; in high-poverty countries plump can mean prosperity and thin can signal poverty or illness, but not in high-income Western cultures. The rise in eating disorders in the late 20th century matched a sharp decline in Western women's body image (222 studies). Women overestimate the thinness straight men prefer; men overestimate the muscularity straight women prefer.</li>
+<li>A weight-obsessed culture ("fat is bad") pushes constant dieting, and a state of <b>semistarvation invites binges</b>. Viewing real or doctored images of very thin models leaves women ashamed, depressed and dissatisfied with their bodies, the attitudes that predispose eating disorders. (The original Barbie, scaled to 5'7", would be 32-16-29 inches.)</li>
+<li><b>Most people improve:</b> in a 22-year study, <b>2 in 3 women</b> with anorexia or bulimia had recovered. <b>Prevention works:</b> interactive programs teaching teen girls to accept their bodies reduced risk.</li>
+</ul>
+</div>
 </article>
 
 <article id="dis-insight">
@@ -2654,6 +2708,96 @@ body:has(#quiz:not([hidden])) .sections-fab{display:none}
 <tr><td><span class="term">Other-race effect</span></td><td>(Also known as cross-race effect or own-race bias) The tendency to recall faces of one's own race more accurately than faces of other races.</td></tr>
 </table>
 </div>
+
+<h3>From the textbook: Prejudice (14th ed. pp. 488–496)</h3>
+<div class="book">
+<p><span class="term">Prejudice</span> means "prejudgment": an unjustifiable, usually negative attitude toward a group and its members (often a racial or ethnic group, gender, mental health or physical ability group, or sexual orientation). <b>Attitudes</b> are feelings, influenced by beliefs, that predispose us to act in certain ways. Prejudice is a <b>three-part mixture</b>:</p>
+<ol>
+<li><b>Negative emotions</b> (fear, disgust) projected onto a group without justification. E.g., fear of someone with mental illness → avoiding them.</li>
+<li><b>Stereotypes</b>: generalized beliefs about a group. Sometimes they reflect reality ("Texans like barbecue"); others, like astrological signs, predict nothing. They often <b>overgeneralize or exaggerate</b> and can push people into roles that fit the stereotype. E.g., strongly partisan Republicans and Democrats overestimate the other side's extremism (a "perception gap").</li>
+<li><b>A predisposition to discriminate</b>: to act in harmful, unjustifiable ways toward the group. It can be <b>blatant</b>, or <b>subtle</b> like <b>microaggressions</b> (being ignored at the deli counter; Airbnb requests got worse treatment as "Jamal" vs "John" or "Lakisha" vs "Emily").</li>
+</ol>
+<ul>
+<li>People are also prejudged by <b>weight, age or appearance</b>. Automatically seeing an older person as incapable = <b>prejudice</b>; rejecting a qualified older or female job candidate = <b>discrimination</b>. In data from 4 million U.S. adults, <b>body weight bias</b> greatly exceeded explicit bias by sex, disability, age or race.</li>
+</ul>
+</div>
+
+<h3>Explicit and implicit prejudice</h3>
+<div class="book">
+<p>The brain works on two tracks: <b>explicit</b> (in awareness) and, more often, <b>implicit</b> (an unthinking knee-jerk response below awareness). In 2015 the U.S. Supreme Court recognized that "unconscious prejudices" can cause discrimination. Psychologists study implicit prejudice by:</p>
+<ul>
+<li><b>Testing automatic group associations</b>: the <b>Implicit Association Test (IAT)</b>, quickly pairing an image with a trait, shows negative associations even in people who deny prejudice. Critics question its reliability and warn against using it to label individuals; defenders say implicit biases predict behaviour. From 2007 to 2020, U.S. implicit biases about sexual orientation and race decreased.</li>
+<li><b>Considering automatic patronization</b>: White university women rated flawed essays harshly when told a White student wrote them, but more positively when told a Black student did. Participants also gave women uplifting but inaccurate feedback, but not men. Such "white lies" of inflated praise could hinder minority and female achievement; reading essays without knowing the author's race and gender reduces this.</li>
+<li><b>Monitoring reflexive bodily responses</b>: even people who express little prejudice show signals in facial-muscle responses and in activation of the emotion-processing <b>amygdala</b> when viewing someone from another ethnic group.</li>
+</ul>
+</div>
+
+<h3>Targets of prejudice</h3>
+<div class="book">
+<h4>Racial and ethnic prejudice</h4>
+<ul>
+<li>Expressed attitudes have changed hugely: U.S. approval of Black–White interracial marriage went from <b>4% (1958) to 94% (2021)</b>; 3 in 4 Americans say many races and ethnicities is good for the country; ethnically diverse science teams produced the most influential research.</li>
+<li>Yet it persists: <b>colorism</b> (darker skin tones face more prejudice); <b>criminal stereotypes</b> (Black men judged more harshly for "stereotypically Black" crimes, but not for "stereotypically White" crimes like embezzlement); <b>medical care</b> (more resources go to White patients than equally unhealthy Black patients).</li>
+<li>One reason it persists: few people challenge prejudiced or hate speech; many respond indifferently.</li>
+<li>Prejudice is often <b>automatic and unintended</b>: on an IAT, 9 in 10 White respondents were slower to label pleasant words "good" when paired with Black-sounding names. People quicker to link good things with White faces also see anger and threat in Black faces faster. Obama's election reduced implicit prejudice.</li>
+<li>Implicit bias gets "under the skin": White patients given a placebo anti-itch cream by a <b>Black</b> provider had the strongest allergic reaction and weakest placebo response.</li>
+<li>It can be <b>deadly</b>: Amadou Diallo (shot 19 times when he pulled out his wallet); in 59 unarmed-suspect shootings in Philadelphia, 49 involved misidentifying an object or movement, and Black suspects were twice as likely to be misperceived as threatening, even by Black officers. Black men are about <b>2.5×</b> more likely to be killed by police, even when unarmed. A region's implicit bias predicted its number of Black Americans stopped and killed by police; White officers in Black neighbourhoods fired guns 5× as often as Black officers on similar calls.</li>
+<li><b>Implicit bias training</b> may modestly change attitudes, but behaviour is harder to change; enthusiasm for it has outpaced the evidence.</li>
+<li><b>Shooter simulations:</b> people (Black and White, including police) more often "shot" Black men holding harmless objects. Priming with a flashed Black face made people likelier to misperceive a tool as a gun (Fig. 43.1, Payne). <b>Fatigue</b> amplifies racial bias in shooting decisions.</li>
+</ul>
+<h4>Gender prejudice</h4>
+<ul>
+<li>Dr. James Barry applied to university as a man to become Britain's first female doctor. Since 1950 expressed gender prejudice has decreased: willingness to vote for a qualified woman for president went from one-third (1937) to <b>95% (2012)</b>; 94% across 34 countries say women should have the same rights as men.</li>
+<li>But implicit and explicit gender prejudice persist:
+<ul>
+<li><b>Work and pay:</b> we pay those who care for streets (usually men) more than those who care for children (usually women). 40% globally agree men have more right to a job when work is scarce (7% in Sweden to ~80% in India and Tunisia).</li>
+<li><b>Leadership:</b> male film directors outnumbered female ones 24 to 1 (2007–2016); implicit bias contributes to women not being picked for prestigious science positions.</li>
+<li><b>Perceived intelligence:</b> despite equal test scores, people see fathers as smarter than mothers and sons as brighter than daughters; children's books plant these stereotypes.</li>
+<li><b>Masculine norms:</b> organizations reward "masculine defaults" (working independently, self-nominating, assertive style), which reduce women's belonging and increase imposter feelings.</li>
+</ul></li>
+<li><b>"Missing women":</b> the natural newborn ratio is 105 boys to 100 girls, but many cultures value sons more. With sex-selective abortion, India's ratio reached 111 (now 108 after a "Save the Girl Child" campaign) and China's 111. China and India have 50 million more males than females under 20; when men outnumber women there is often more crime, violence and trafficking of women.</li>
+</ul>
+<h4>LGBTQ prejudice</h4>
+<ul>
+<li>32 countries allowed same-sex marriage by 2022, but dozens criminalize same-sex relationships. Acceptance ranges from 94% (Sweden) to 7% (Nigeria). Anti-gay attitudes are most common among men, older adults, and people who are unhappy, unemployed and less educated.</li>
+<li>Explicit prejudice persists: resumes listing "Gay and Lesbian Alliance" got fewer replies than "Progressive and Socialist Alliance."</li>
+<li>It harms health: where protections are lacking or anti-gay prejudice is high, gay and lesbian people have more depression, suicide and cardiovascular deaths. In 16 states that banned same-sex marriage (2001–2005), gay and lesbian people (not straight people) had a <b>37% rise in depressive disorder, 42% in alcohol use disorder, and 248% in generalized anxiety disorder</b>.</li>
+<li>Laws promoting acceptance reduce bias: attitudes followed the legislated behaviour, and people became more gay-supportive where same-sex marriage became legal.</li>
+</ul>
+</div>
+
+<h3>Roots of prejudice: social, emotional and cognitive</h3>
+<div class="book">
+<p>Prejudice springs from a culture's divisions, the heart's passions, and the mind's natural workings.</p>
+<h4>Social inequalities and divisions</h4>
+<ul>
+<li>The "haves" develop attitudes that justify things as they are. The <b>just-world phenomenon</b> (good is rewarded, evil punished) leads to assuming those who succeed are good and those who suffer are bad. <b>Stereotypes rationalize inequalities</b> (slaveholders saw enslaved people as lazy and irresponsible, the very traits that "justified" slavery).</li>
+<li><b>Blame-the-victim dynamic:</b> if poverty breeds more crime, that crime is then used to justify discrimination against people in poverty.</li>
+<li><b>Us vs. them:</b> we define our <b>social identity</b> partly by our groups. The <b>ingroup</b> is "us," the <b>outgroup</b> "them," and <b>ingroup bias</b> follows, even for groups made by a <b>coin toss</b>. Across 17 countries, it shows up more as <b>favouring the ingroup</b> than harming the outgroup; discrimination comes less from hostility than from ingroup networking (e.g., hiring a friend's child).</li>
+<li><b>Evolution:</b> our ancestors gained safety in groups and made instant friend-or-foe judgments, which predisposes prejudice against strangers. Examples: classical Greeks called all non-Greeks "barbarians"; kids think their school is best; high-school cliques; chimpanzees wipe the spot touched by an outgroup chimp and yawn more after ingroup members yawn.</li>
+</ul>
+<h4>Negative emotions</h4>
+<ul>
+<li>Facing death, fearing threats or feeling frustrated makes people cling to their ingroup; extreme inequality makes people wish for a strong leader; fear of terrorism raises patriotism and hostility toward perceived threats.</li>
+<li><span class="term">Scapegoat theory</span>: when things go wrong, someone to blame gives a target for negative emotions.</li>
+<li>Leaders both voice and amplify prejudice: U.S. hate crimes rose 38% (2015–2020) as white-nationalist talk surged; counties that hosted 2016 Trump rallies reportedly saw doubled hate crimes. Repeated hate speech <b>desensitizes</b> people and increases outgroup prejudice. "People express the prejudices that are socially acceptable." After the Brexit vote, hate crimes in England and Wales rose from 52,000 to 103,000. Calling Covid the "China virus" fuelled anti-Asian prejudice (1 in 3 Asian Americans faced slurs; anti-Asian prejudice rose 339% from 2020 to 2021).</li>
+<li><b>Evidence for scapegoat theory:</b> (1) <b>social trends</b>: prejudice rises during economic downturns; (2) <b>experiments</b>: students made to fail or feel insecure restore self-esteem by disparaging a rival school or person. Putting others down can boost our status (<b>schadenfreude</b>: secret joy at another's failure). People made to feel loved and supported become more accepting of others.</li>
+</ul>
+<h4>Cognitive shortcuts</h4>
+<ul>
+<li><b>Categorizing</b> people leads to stereotyping. We see how much we differ from others in our own group but overestimate how alike members of other groups are: <b>outgroup homogeneity</b>.</li>
+<li><span class="term">Other-race effect</span> (cross-race effect / own-race bias): better recognition of own-race faces. It emerges in infancy, <b>between 3 and 9 months</b>. There's also an <b>own-age bias</b>.</li>
+<li>People who don't fit our racial categories tend to be assigned to their <b>outgroup</b> identity: European-descent participants more readily classified blended Chinese-White faces as Chinese than Chinese-descent participants did (Fig. 43.3). With effort and experience, we get better at recognizing faces from another group.</li>
+<li><b>Remembering vivid cases:</b> the <b>availability heuristic</b> (judging frequency by how easily cases come to mind) feeds stereotypes. Students given a list of 50 men including 10 arrested for <b>violent</b> crimes overestimated how many had committed any crime, compared with a list including 10 nonviolent offenders. Vivid terrorism cases fed a stereotype of Muslims as terrorism-prone, though most terrorists are not Muslim.</li>
+</ul>
+<h4>Victim blaming</h4>
+<ul>
+<li>Believing the world is just, people assume victims get what they deserve, which makes them feel better. (A visitor to the Bergen-Belsen camp after WWII: "What terrible criminals these prisoners must have been.")</li>
+<li><b>Hindsight bias amplifies victim blaming:</b> readers of a date story that ended in rape blamed the woman ("she should have known better"); readers of the same story without that ending did not. Blaming the victim reassures people it couldn't happen to them.</li>
+<li><b>System justification:</b> we tend to see the way things are as the way they should be ("if they're rich, they must be smart"), which makes major social change hard to legislate and keeps policies in place once passed.</li>
+</ul>
+<p>It's what we do with our feelings that matters: by monitoring feelings and actions, replacing old habits, and seeking out new friendships, we can work to free ourselves from prejudice.</p>
+</div>
 </article>
 
 <article id="soc-courses">
@@ -3110,7 +3254,7 @@ console.assert(Q.length === 39 && Q.every(q => q.o.length === 4 && L.includes(q.
     // Colour key and a jump list of every exam tip in the chapter
     if (head && ch.querySelector('.slide')) {
       head.insertAdjacentHTML('beforeend',
-        '<ul class="key"><li><i></i>Slide: plain text</li><li><i class="k-lec"></i>In class: said in lecture</li><li><i class="k-tip"></i>Exam tip</li></ul>');
+        '<ul class="key"><li><i></i>Slide: plain text</li><li><i class="k-lec"></i>In class: said in lecture</li><li><i class="k-tip"></i>Exam tip</li>' + (ch.querySelector('.book') ? '<li><i class="k-book"></i>Textbook: assigned pages</li>' : '') + '</ul>');
       const tipped = [...ch.querySelectorAll('article')].filter(a => a.querySelector('.tip'));
       if (tipped.length) {
         const box = document.createElement('div');
